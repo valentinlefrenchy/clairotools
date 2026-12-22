@@ -29,45 +29,34 @@ jobs:
           test -f outils/consommation.html
           test -f outils/electrique.html
           test -f outils/budget-mensuel.html
+          test -f vehicule.html
           test -f mentions-legales.html
           test -f confidentialite.html
           test -f sitemap.xml
+      - name: Vérifier la syntaxe JavaScript
+        run: node --check assets/app.js
       - name: Vérifier les liens internes locaux
         run: |
           python - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
-
           class Checker(HTMLParser):
-              def __init__(self, base):
-                  super().__init__()
-                  self.base = base
-                  self.errors = []
-
+              def __init__(self, base): super().__init__(); self.base=base; self.errors=[]
               def handle_starttag(self, tag, attrs):
-                  attrs = dict(attrs)
-                  for key in ("href", "src"):
-                      value = attrs.get(key, "")
-                      if not value or value.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:", "javascript:")):
-                          continue
-                      value = value.split("#", 1)[0].split("?", 1)[0]
-                      target = (self.base.parent / value).resolve()
-                      if value.endswith("/"):
-                          target = target / "index.html"
-                      if not target.exists():
-                          self.errors.append(value)
-
-          failures = []
-          for current in Path(".").rglob("*.html"):
-              parser = Checker(current)
-              parser.feed(current.read_text(encoding="utf-8"))
-              if parser.errors:
-                  failures.append(f"{current}: {parser.errors}")
-
-          if failures:
-              print("\\n".join(failures))
-              raise SystemExit(1)
-          print("Tous les liens internes HTML pointent vers des fichiers existants.")
+                  attrs=dict(attrs)
+                  for key in ('href','src'):
+                      value=attrs.get(key,'')
+                      if not value or value.startswith(('http://','https://','mailto:','tel:','#','data:','javascript:')): continue
+                      value=value.split('#',1)[0].split('?',1)[0]
+                      target=(self.base.parent/value).resolve()
+                      if value.endswith('/'): target=target/'index.html'
+                      if not target.exists(): self.errors.append(value)
+          failures=[]
+          for current in Path('.').rglob('*.html'):
+              parser=Checker(current); parser.feed(current.read_text(encoding='utf-8'))
+              if parser.errors: failures.append(f'{current}: {parser.errors}')
+          if failures: print('\\n'.join(failures)); raise SystemExit(1)
+          print('Tous les liens internes HTML pointent vers des fichiers existants.')
           PY
       - name: Préparer GitHub Pages
         uses: actions/configure-pages@v5
