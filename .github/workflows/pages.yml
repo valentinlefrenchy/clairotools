@@ -1,0 +1,77 @@
+name: Vérification et déploiement GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Vérifier les fichiers essentiels
+        run: |
+          test -f index.html
+          test -f assets/style.css
+          test -f assets/app.js
+          test -f outils/cout-trajet.html
+          test -f outils/consommation.html
+          test -f outils/electrique.html
+          test -f outils/budget-mensuel.html
+          test -f mentions-legales.html
+          test -f confidentialite.html
+          test -f sitemap.xml
+      - name: Vérifier les liens internes locaux
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root = Path('.')
+          class Checker(HTMLParser):
+              def __init__(self): super().__init__(); self.errors=[]
+              def handle_starttag(self, tag, attrs):
+                  attrs=dict(attrs)
+                  for key in ('href','src'):
+                      value=attrs.get(key,'')
+                      if not value or value.startswith(('http://','https://','mailto:','tel:','#','data:','javascript:')): continue
+                      target=(current.parent / value.split('#')[0].split('?')[0]).resolve()
+                      if value.endswith('/'): target=target/'index.html'
+                      if not target.exists(): self.errors.append(value)
+          failures=[]
+          for current in root.rglob('*.html'):
+              parser=Checker(); parser.feed(current.read_text(encoding='utf-8'))
+              if parser.errors: failures.append(f'{current}: {parser.errors}')
+          if failures:
+              print('\\n'.join(failures)); raise SystemExit(1)
+          print('Tous les liens internes HTML pointent vers des fichiers existants.')
+          PY
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Créer l’artefact du site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Déployer
+        id: deployment
+        uses: actions/deploy-pages@v4
