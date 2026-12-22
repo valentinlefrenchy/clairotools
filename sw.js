@@ -1,4 +1,4 @@
-const C='clairotools-v3';
+const C='clairotools-v4';
 const BASE=new URL('./',self.registration.scope);
 const FILES=['','assets/style.css','assets/app.js','manifest.json','outils/cout-trajet.html','outils/consommation.html','outils/electrique.html','outils/budget-mensuel.html','vehicule.html'].map(p=>new URL(p,BASE).toString());
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES))));
