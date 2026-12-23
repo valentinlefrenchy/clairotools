@@ -215,3 +215,30 @@ Phase 6 — extension européenne : langues, nouveaux pays, médias locaux, éco
 - Portée : Europe entière dès la conception, déploiement progressif des données.
 - ArtEuropa Connect : consultation libre, inscription pour publier/participer, profils publics avec pseudonymes possibles, forum public uniquement.
 - Actualisation automatisée avec vérification, traçabilité et modération en cas d'incertitude.
+
+
+## 12. État réel de l'implémentation — 23 décembre 2026
+
+### Supabase
+- Projet indépendant créé : `arteuropa` (région `eu-west-3`, Paris), statut opérationnel.
+- Projet distinct de `champi-de-demain`.
+- URL du projet : https://xyiwbxmajeuoinctvrar.supabase.co
+- Schéma public initial : 21 tables avec RLS activée.
+- Tables déjà créées : countries, regions, cities, sources, organizations, artists, exhibitions, exhibition_artists, events, profiles, forum_categories, forum_topics, forum_posts, forum_reports, moderation_actions, advertisers, ad_campaigns, import_runs, source_records, review_queue, data_change_log.
+- 27 États membres de l'Union européenne sont chargés dans countries. Les pays européens hors UE restent à ajouter pour couvrir toute l'Europe.
+- 4 sources de référence sont enregistrées. Eurostat/GISCO et la page officielle de l'Union européenne sont activés comme sources de référence ; OpenAgenda et Europeana sont en attente de vérification des conditions d'accès et de réutilisation.
+- Trois migrations appliquées : schéma initial, optimisation RLS/index, fondation géographique et registre des sources ; une migration supplémentaire a ajouté le suivi des imports et la file de revue.
+- Contrôles Supabase après corrections : aucun problème de sécurité, performance ou santé signalé par les contrôles exécutés.
+
+### Référentiel géographique — décision de version
+- Le modèle regions accepte une classification, un niveau et des dates de validité.
+- Le référentiel NUTS 2024 reste valable jusqu'au 31 décembre 2026 ; NUTS 2027 entre en vigueur le 1er janvier 2027.
+- Prévoir l'import du millésime NUTS 2027 à partir de sa date d'effet, plutôt que d'installer des codes régionaux qui deviendraient immédiatement obsolètes.
+- Source officielle : https://ec.europa.eu/eurostat/web/nuts/
+- Fichiers GISCO : https://gisco-services.ec.europa.eu/distribution/v2/nuts/nuts-2024-files.html (consulter le catalogue 2027 dès sa publication/activation).
+
+### Points non réalisés
+- Aucun événement, artiste, musée, galerie ou école n'a encore été importé.
+- Aucun connecteur d'import automatique n'est encore déployé.
+- Le frontend, la PWA, l'authentification, les écrans d'administration, le forum utilisateur et les campagnes publicitaires restent à construire.
+- Les contrôles automatisés ne remplacent pas une revue de sécurité approfondie ni des tests de bout en bout.
