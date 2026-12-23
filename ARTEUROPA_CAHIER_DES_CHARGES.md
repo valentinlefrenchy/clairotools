@@ -227,7 +227,7 @@ Phase 6 — extension européenne : langues, nouveaux pays, médias locaux, éco
 - Tables déjà créées : countries, regions, cities, sources, organizations, artists, exhibitions, exhibition_artists, events, profiles, forum_categories, forum_topics, forum_posts, forum_reports, moderation_actions, advertisers, ad_campaigns, import_runs, source_records, review_queue, data_change_log.
 - 27 États membres de l'Union européenne sont chargés dans countries. Les pays européens hors UE restent à ajouter pour couvrir toute l'Europe.
 - 4 sources de référence sont enregistrées. Eurostat/GISCO et la page officielle de l'Union européenne sont activés comme sources de référence ; OpenAgenda et Europeana sont en attente de vérification des conditions d'accès et de réutilisation.
-- Trois migrations appliquées : schéma initial, optimisation RLS/index, fondation géographique et registre des sources ; une migration supplémentaire a ajouté le suivi des imports et la file de revue.
+- Cinq migrations appliquées : schéma initial, optimisation RLS/index, verrouillage des sources et de la modération, fondation géographique et registre des sources, puis suivi des imports et file de revue.
 - Contrôles Supabase après corrections : aucun problème de sécurité, performance ou santé signalé par les contrôles exécutés.
 
 ### Référentiel géographique — décision de version
