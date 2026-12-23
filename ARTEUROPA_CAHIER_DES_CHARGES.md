@@ -1,0 +1,217 @@
+# ArtEuropa — Cahier des charges produit et technique
+Version 1.0 — 23 décembre 2026
+Projet du réseau ClairOutils
+
+## 1. Vision et principes
+
+ArtEuropa est une plateforme européenne gratuite de découverte de la vie artistique et culturelle. Elle réunit dans un même service les expositions passées, en cours et à venir, les artistes, galeries, musées, écoles d'art, médias, magazines territoriaux, événements et communautés.
+
+Principes :
+- Consultation gratuite et sans compte.
+- Revenus principaux : publicité classique et campagnes sponsorisées d'événements.
+- Déploiement européen dès la conception, avec alimentation progressive des pays et territoires.
+- Mobile-first, accessible sur le web et installable comme PWA sur iOS et Android.
+- Informations sourcées, datées, traçables et révisables.
+- Respect des licences, droits d'auteur, RGPD, règles publicitaires et obligations applicables dans chaque pays.
+
+## 2. Modules fonctionnels
+
+### 2.1 Découverte culturelle
+- Expositions passées, en cours et à venir.
+- Calendrier filtrable par dates, pays, région, département, ville et discipline.
+- Carte des lieux et événements.
+- Fiches d'exposition : titre, description, dates, horaires si disponibles, lieu, organisateur, artistes associés, source officielle, lien de réservation/visite.
+- Archives historiques avec conservation des dates et de la provenance.
+
+### 2.2 Répertoire des acteurs
+- Artistes et collectifs.
+- Galeries, musées, centres d'art et lieux indépendants.
+- Écoles supérieures d'art, Beaux-Arts, universités et formations artistiques.
+- Résidences, ateliers, associations et réseaux professionnels.
+- Fiches d'organismes : territoire, disciplines, coordonnées publiques, site officiel et événements associés.
+
+### 2.3 Médias et publications territoriales
+- Magazines municipaux, départementaux et régionaux.
+- Agendas culturels institutionnels.
+- Revues artistiques, médias locaux et rubriques culturelles.
+- Fiche par publication : éditeur, territoire couvert, périodicité si connue, URL officielle, flux/API disponibles, date de dernière vérification.
+- Indexation des articles ou annonces uniquement lorsque les conditions de réutilisation le permettent ; privilégier titre, résumé original court, attribution et lien vers la source.
+
+### 2.4 ArtEuropa Connect — forum public uniquement
+Décisions validées :
+- Tout le monde peut consulter le contenu public sans compte.
+- Inscription obligatoire pour publier, commenter, répondre ou signaler.
+- Profils publics ; pseudonymes autorisés.
+- Forum public uniquement : aucune messagerie privée, aucun chat privé ni boîte de réception entre membres.
+- Catégories possibles : artistes, galeries, écoles, appels à projets, expositions, matériel/compétences, questions culturelles, collaborations.
+- Fils de discussion, réponses, réactions simples, recherche et filtres géographiques/thématiques.
+- Contrôles anti-spam, signalement, blocage de publication, modération et journal d'actions.
+- Les coordonnées personnelles ne doivent pas être exigées ni affichées par défaut. Les membres choisissent les informations de profil rendues publiques.
+- Prévoir des règles communautaires, une procédure de retrait de contenu et une protection renforcée des mineurs.
+
+### 2.5 ArtEuropa Promote — promotion payante d'événements
+- Publication de base d'un événement gratuite, sous réserve de validation et de conformité.
+- Campagnes payantes facultatives : mise en avant accueil, placement sponsorisé dans les recherches, ciblage par territoire/pays et discipline, bannière ou bloc sponsorisé.
+- Les annonces payantes doivent être clairement étiquetées « Sponsorisé » ou « Publicité ».
+- Aucune vente de classement organique : les résultats naturels et sponsorisés doivent être distingués.
+- Tableau annonceur : campagne, budget, dates, statut, impressions, clics et visites de fiche.
+- Paiement par prestataire adapté (ex. Stripe) après vérification des obligations fiscales, facturation, remboursements et conditions de vente.
+- Tarifs indicatifs initiaux à tester, non contractuels : 9 € / 7 jours ; 19 € / 15 jours ; 39 € / 30 jours ; 79 € / campagne multi-territoires / 30 jours.
+- Les tarifs et la disponibilité des formats doivent être configurables depuis l'administration, sans modification du code.
+
+### 2.6 Publicité classique
+- Emplacements publicitaires séparés des résultats éditoriaux.
+- Régie compatible avec les règles de consentement applicables.
+- Gestion du consentement cookies/traceurs avant tout dépôt non essentiel.
+- ads.txt et configuration de la régie à compléter seulement après choix et validation du fournisseur.
+- Limiter la densité publicitaire et exclure les formats trompeurs ou intrusifs.
+
+## 3. Sources de données et partenariats
+
+Sources à étudier et connecter selon disponibilité, conditions d'accès et licences :
+- OpenAgenda : agendas et événements.
+- Europeana : métadonnées et collections patrimoniales.
+- Wikidata : entités, artistes et institutions.
+- ELIA : réseau d'établissements d'enseignement artistique.
+- NEMO : réseau des organisations de musées.
+- Sites officiels des villes, départements, régions, offices de tourisme, écoles, galeries et organisateurs.
+- Magazines et médias culturels locaux.
+
+Règles :
+- Chaque donnée importée conserve la source, l'URL, la licence/condition de réutilisation, la date de collecte et la date de dernière vérification.
+- Ne pas recopier intégralement des articles, biographies, descriptions ou images protégés.
+- Dédupliquer les événements et les personnes sans fusionner automatiquement des homonymes incertains.
+- Les connecteurs doivent respecter les quotas, conditions d'API, robots.txt et conditions d'utilisation.
+- Les partenaires potentiels ne sont pas présentés comme partenaires acquis avant accord explicite.
+
+## 4. Collecte et révision automatisées
+
+Pipeline :
+1. Collecte planifiée via API, flux RSS autorisés ou connecteurs approuvés.
+2. Normalisation des champs et des fuseaux horaires.
+3. Détection des doublons (identifiants source, URL canonique, similarité titre/lieu/dates).
+4. Validation des champs obligatoires et de la cohérence des dates.
+5. Attribution d'un niveau de confiance et d'un statut : brouillon, à vérifier, vérifié, expiré, archivé, rejeté.
+6. Publication automatique uniquement pour les sources et règles jugées fiables ; sinon file de modération.
+7. Recontrôle des liens, changements de dates et annulations.
+8. Historique des changements et possibilité de restaurer une version antérieure.
+
+Cadence initiale configurable :
+- Expositions à venir/en cours : contrôle quotidien.
+- Sources événementielles : synchronisation selon les quotas, au minimum quotidienne lorsque possible.
+- Galeries, écoles et organismes : contrôle hebdomadaire.
+- Magazines et publications : contrôle hebdomadaire.
+- Liens morts : vérification périodique avec temporisation et seuil avant dépublication.
+
+Ne jamais inventer une date, un artiste, un lieu ou une annulation. En cas d'incertitude, signaler et demander validation.
+
+## 5. Rôles et autorisations
+
+- Visiteur anonyme : lecture des fiches, recherches, calendrier, cartes et forum public.
+- Membre inscrit : profil public/pseudonyme, publication et participation au forum, signalement.
+- Contributeur vérifié (organisateur, galerie, école, média) : soumission et revendication de fiches, soumission d'événements.
+- Annonceur : création et suivi de campagnes payantes liées à ses événements.
+- Modérateur : examen des signalements, masquage/restauration, gestion des discussions selon procédure.
+- Administrateur : gestion globale, sources, taxonomies, rôles, campagnes, paramètres et journaux.
+
+La vérification professionnelle est un indicateur facultatif distinct de l'inscription et ne doit pas être obtenue à partir de simples métadonnées modifiables par l'utilisateur.
+
+## 6. Modèle de données Supabase — première proposition
+
+Tables principales :
+- countries, regions, departments, cities
+- venues, organizations, organization_types
+- people, artist_profiles, schools, galleries, museums
+- exhibitions, exhibition_artists, events, event_venues
+- publications, publication_territories, articles_or_announcements
+- sources, source_licenses, import_runs, source_records
+- data_change_log, review_queue
+- profiles, forum_categories, forum_topics, forum_posts, forum_reports, moderation_actions
+- advertisers, ad_campaigns, ad_creatives, ad_placements, ad_metrics, ad_payments
+- consent_records, audit_logs
+
+Principes de schéma :
+- UUID comme clés primaires.
+- created_at et updated_at sur les tables éditables.
+- Slugs uniques par langue/entité lorsque nécessaire.
+- Champs source_id, source_url, source_updated_at, last_checked_at et verification_status pour les données importées.
+- Dates stockées en timestamptz avec fuseau explicite lorsque connu.
+- Langue ISO 639-1/BCP 47 et pays ISO 3166-1.
+- Relations plusieurs-à-plusieurs pour artistes/expositions, organisations/territoires et publications/territoires.
+- Les données historiques ne sont pas supprimées automatiquement : elles sont archivées.
+
+### Sécurité Supabase
+- RLS activée sur toutes les tables du schéma exposé.
+- Lecture publique limitée aux contenus publiés et aux profils explicitement publics.
+- Écriture du forum réservée aux utilisateurs authentifiés ; un utilisateur ne peut modifier/supprimer que ses propres contenus, sous réserve des règles de modération.
+- Les actions de modération et d'administration sont réservées à des rôles internes contrôlés côté serveur, jamais via user_metadata modifiable.
+- Les clés service_role/secret restent exclusivement côté serveur.
+- Les vues exposées doivent utiliser security_invoker lorsque supporté et être auditées.
+- Limitation de débit et protections anti-spam sur les soumissions et le forum.
+- Aucun endpoint public ne doit révéler les données privées, les emails ou les données de paiement.
+
+## 7. Architecture applicative
+
+- Frontend : application web mobile-first, PWA, composants accessibles et internationalisés.
+- Backend : Supabase Postgres, Auth, Storage et Edge Functions.
+- Automatisation : tâches planifiées et fonctions de collecte idempotentes, avec reprise sur erreur.
+- Dépôt et CI/CD : GitHub, tests automatisés et déploiement contrôlé.
+- Recherche : recherche plein texte multilingue et filtres géographiques ; évaluer Postgres avant d'ajouter un service externe.
+- Cartographie : fournisseur à choisir selon coût, couverture et conditions d'utilisation.
+- Paiement : prestataire externe ; ne jamais stocker de données de carte bancaire.
+- Mesure d'audience : solution minimisant les données personnelles et respectant le consentement.
+
+## 8. Conformité, confiance et qualité
+
+À traiter avant ouverture au public :
+- Mentions légales, CGU, politique de confidentialité et politique cookies.
+- Registre des traitements et durées de conservation.
+- Consentement aux traceurs non essentiels et gestion du retrait.
+- Conditions de contribution, licences de contenus et procédure de signalement.
+- Droits d'auteur et droits à l'image ; preuve de licence pour les médias importés.
+- DSA et obligations applicables aux services d'hébergement/plateformes, selon le rôle et la taille du service.
+- Protection des mineurs et règles de modération adaptées.
+- Conditions commerciales, facturation, TVA et remboursements pour les campagnes payantes.
+- Accessibilité et sécurité applicables.
+
+Ce document est un cahier des charges produit, pas un avis juridique. Une revue spécialisée sera nécessaire avant lancement commercial.
+
+## 9. Phasage recommandé
+
+Phase 0 — cadrage : étude concurrentielle approfondie, choix du nom/domaine, licences, partenaires, budget et pays pilotes.
+
+Phase 1 — socle : identité, navigation, pays/villes, sources, fiches lieux/organisations, événements et expositions.
+
+Phase 2 — données : connecteurs initiaux, dédoublonnage, file de vérification, archives et pages SEO.
+
+Phase 3 — Connect : comptes, profils publics/pseudonymes, forum public uniquement, modération et signalements.
+
+Phase 4 — Promote : annonceurs, campagnes sponsorisées, paiement, facturation et statistiques.
+
+Phase 5 — publicité classique : consentement, régie, emplacements et mesure.
+
+Phase 6 — extension européenne : langues, nouveaux pays, médias locaux, écoles et réseaux professionnels.
+
+## 10. Critères d'acceptation avant lancement
+
+- Consultation anonyme opérationnelle sur mobile et desktop.
+- Aucun accès anonyme à la publication ou aux actions du forum.
+- Aucun système de messagerie privée.
+- Profils publics uniquement selon les choix de visibilité explicites ; pseudonymes acceptés.
+- RLS testée pour chaque rôle et chaque table exposée.
+- Chaque événement importé possède une provenance traçable.
+- Les événements annulés/expirés sont mis à jour sans perdre l'archive.
+- Les campagnes payantes sont identifiées comme sponsorisées et séparées des résultats organiques.
+- Paiements testés en mode sandbox, remboursements et factures vérifiés.
+- Consentement et retrait testés.
+- Tests de sécurité, performance, accessibilité et sauvegarde réalisés.
+
+## 11. Décisions déjà validées
+
+- Nom de travail : ArtEuropa.
+- Marque ombrelle : ClairOutils.
+- Gratuité pour les visiteurs.
+- Monétisation : publicité classique + promotion payante facultative des événements.
+- Portée : Europe entière dès la conception, déploiement progressif des données.
+- ArtEuropa Connect : consultation libre, inscription pour publier/participer, profils publics avec pseudonymes possibles, forum public uniquement.
+- Actualisation automatisée avec vérification, traçabilité et modération en cas d'incertitude.
