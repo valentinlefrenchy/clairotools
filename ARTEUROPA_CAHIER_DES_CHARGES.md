@@ -247,3 +247,31 @@ Phase 6 — extension européenne : langues, nouveaux pays, médias locaux, éco
 - Aucun connecteur d'import automatique n'est encore déployé.
 - Le frontend, la PWA, l'authentification, les écrans d'administration, le forum utilisateur et les campagnes publicitaires restent à construire.
 - Les contrôles automatisés ne remplacent pas une revue de sécurité approfondie ni des tests de bout en bout.
+
+
+## 13. Décision de licence géographique — 23 décembre 2026
+
+### NUTS 2027 / Eurostat-GISCO
+- Le catalogue officiel NUTS 2027 est publié et la classification prend effet le 1er janvier 2027.
+- Les conditions officielles GISCO pour les unités statistiques (dont NUTS) limitent l'usage des données téléchargées à des usages non commerciaux ; l'usage commercial nécessite une licence auprès d'EuroGeographics.
+- ArtEuropa étant destiné à être financé par la publicité et des campagnes sponsorisées, aucun import ni usage commercial des géométries/attributs NUTS GISCO ne sera effectué avant obtention d'une autorisation écrite adaptée.
+- La source NUTS GISCO est donc désactivée dans le registre ; la version NUTS 2027 est enregistrée avec le statut de licence `non_commercial_only`.
+- Conditions officielles : https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units
+- Catalogue NUTS 2027 : https://gisco-services.ec.europa.eu/distribution/v2/nuts/nuts-2027-files.html
+
+### Alternative géographique autorisée
+- Natural Earth Admin 1 States and Provinces 5.1.1 est enregistré comme source approuvée : Natural Earth indique que ses données sont dans le domaine public et utilisables commercialement.
+- Fiche source : https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
+- Conditions : https://www.naturalearthdata.com/about/terms-of-use/
+- Précaution de provenance : exclure les champs `type_en`, `valid_from` et `valid_to`, dont la dépendance à GADM/provenance incertaine est signalée par Natural Earth. Ne pas traiter les limites généralisées comme un référentiel administratif juridique.
+- La table `regions` a été étendue pour conserver la version géographique, la source, le code source et le nom anglais.
+
+### Couverture des pays
+- 50 pays/entités ont été inscrits dans le répertoire : 27 États membres de l'UE et 23 autres pays européens ou transcontinentaux retenus pour le périmètre produit.
+- Cette sélection est un périmètre éditorial de départ, pas une affirmation de statut diplomatique uniforme. Kosovo (XK) est conservé comme code pratique non ISO officiel.
+- Les codes propres aux fournisseurs seront stockés dans `source_country_codes` et ne remplaceront pas les codes ISO canoniques.
+
+### État d'import
+- Aucun polygone ou région NUTS n'a été importé.
+- Aucun polygone Natural Earth n'a encore été importé.
+- L'import Natural Earth fera l'objet d'un contrôle des colonnes, des pays, des doublons, des codes ISO et des limites avant insertion.
