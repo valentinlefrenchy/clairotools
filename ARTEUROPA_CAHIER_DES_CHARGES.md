@@ -275,3 +275,32 @@ Phase 6 — extension européenne : langues, nouveaux pays, médias locaux, éco
 - Aucun polygone ou région NUTS n'a été importé.
 - Aucun polygone Natural Earth n'a encore été importé.
 - L'import Natural Earth fera l'objet d'un contrôle des colonnes, des pays, des doublons, des codes ISO et des limites avant insertion.
+
+
+## 14. Renforcement sécurité forum et indexation — 23 décembre 2026
+
+### Protection des champs de modération
+- Les auteurs peuvent corriger le titre/le contenu de leurs sujets et le contenu de leurs réponses.
+- Un déclencheur SQL empêche un auteur de modifier lui-même le statut de modération, la catégorie, le rattachement à un sujet, l'auteur ou la date de création.
+- Les changements de statut de modération restent réservés aux opérations de confiance (service role / fonctions serveur autorisées).
+- Les deux déclencheurs ont été installés sur `forum_topics` et `forum_posts`.
+
+### Performance
+- Index partiels ajoutés pour le calendrier public des événements et expositions publiés.
+- Index ajouté pour récupérer les réponses publiées d'un sujet dans l'ordre chronologique.
+
+### Audit vérifié
+- 23 tables publiques avec RLS activé.
+- 0 table publique sans RLS.
+- 35 politiques RLS recensées.
+- 2 déclencheurs de protection du forum.
+- 3 index de requête ajoutés.
+- Contrôles Supabase sécurité et performance : aucune alerte retournée au contrôle effectué le 23 décembre 2026.
+
+### Limites du référentiel Natural Earth
+- Les conditions officielles autorisent les usages commerciaux des données Natural Earth dans le domaine public.
+- La fiche Admin-1 avertit que le thème est encore en bêta, que la couverture ne comprend pas quelques micro-États/territoires, que les codes statistiques sont incomplets et que les limites administratives peuvent évoluer.
+- Les données sont donc adaptées à une première visualisation cartographique indicative, pas à une affirmation juridique des frontières ni à une base administrative officielle exhaustive.
+- Avant import, contrôler les champs, les codes, la provenance des attributs et les entités européennes manquantes.
+- Conditions : https://www.naturalearthdata.com/about/terms-of-use/
+- Fiche et avertissements : https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
