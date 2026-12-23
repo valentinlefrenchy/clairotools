@@ -228,15 +228,19 @@ Phase 6 — extension européenne : langues, nouveaux pays, médias locaux, éco
 - 27 États membres de l'Union européenne sont chargés dans countries. Les pays européens hors UE restent à ajouter pour couvrir toute l'Europe.
 - Sept catégories de forum initiales ont été créées.
 - 4 sources de référence sont enregistrées. Eurostat/GISCO et la page officielle de l'Union européenne sont activés comme sources de référence ; OpenAgenda et Europeana sont en attente de vérification des conditions d'accès et de réutilisation.
-- Six migrations appliquées : schéma initial, optimisation RLS/index, verrouillage des sources et de la modération, fondation géographique et registre des sources, puis suivi des imports et file de revue.
+- Sept migrations appliquées : schéma initial, optimisation RLS/index, verrouillage des sources et de la modération, fondation géographique et registre des sources, puis suivi des imports et file de revue.
 - Contrôles Supabase après corrections : aucun problème de sécurité, performance ou santé signalé par les contrôles exécutés.
 
 ### Référentiel géographique — décision de version
-- Le modèle regions accepte une classification, un niveau et des dates de validité.
+- Le modèle regions accepte une classification, un niveau, des dates de validité, une hiérarchie parent/enfant et un versionnement NUTS distinct.
 - Le référentiel NUTS 2024 reste valable jusqu'au 31 décembre 2026 ; NUTS 2027 entre en vigueur le 1er janvier 2027.
 - Prévoir l'import du millésime NUTS 2027 à partir de sa date d'effet, plutôt que d'installer des codes régionaux qui deviendraient immédiatement obsolètes.
 - Source officielle : https://ec.europa.eu/eurostat/web/nuts/
-- Fichiers GISCO : https://gisco-services.ec.europa.eu/distribution/v2/nuts/nuts-2024-files.html (consulter le catalogue 2027 dès sa publication/activation).
+- Fichiers GISCO NUTS 2027 désormais publiés : https://gisco-services.ec.europa.eu/distribution/v2/nuts/nuts-2027-files.html. Prévoir l'import depuis la table attributaire et les géométries GeoJSON adaptées.
+
+### Vérifications effectuées après la dernière migration
+- Structure de regions relue dans information_schema : hiérarchie, code, classification, niveau et version présents.
+- Contrôles Supabase sécurité, performance et santé : aucun problème signalé après cette migration.
 
 ### Points non réalisés
 - Aucun événement, artiste, musée, galerie ou école n'a encore été importé.
