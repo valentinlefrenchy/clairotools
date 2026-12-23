@@ -1,0 +1,11 @@
+{
+  "name": "ArtEuropa",
+  "short_name": "ArtEuropa",
+  "description": "Explorer les expositions, artistes et lieux d'art en Europe.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#17251f"
+}
