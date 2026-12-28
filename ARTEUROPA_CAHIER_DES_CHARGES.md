@@ -304,3 +304,13 @@ Phase 6 — extension européenne : langues, nouveaux pays, médias locaux, éco
 - Avant import, contrôler les champs, les codes, la provenance des attributs et les entités européennes manquantes.
 - Conditions : https://www.naturalearthdata.com/about/terms-of-use/
 - Fiche et avertissements : https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/
+
+
+## 14. Publicité — intégration frontend initiale — 29 décembre 2026
+
+- Emplacements réservés et identifiés « Espace publicitaire » sur l'accueil et le répertoire des ressources.
+- Page publique `arteuropa/publicite.html` présentant les principes de publicité classique et de campagnes sponsorisées.
+- Aucun script de régie, cookie publicitaire ou pixel de suivi n'est chargé à ce stade. Aucune annonce réelle n'est diffusée.
+- Avant activation : choisir la régie, obtenir et vérifier le compte éditeur, mettre en place une CMP certifiée Google adaptée aux territoires ciblés, documenter les finalités et durées, publier les mentions et politiques nécessaires, créer et vérifier `ads.txt`, puis tester les signaux de consentement et les formats sur mobile et desktop.
+- Les campagnes ArtEuropa Promote nécessitent un module annonceur, des règles de validation, un prestataire de paiement, une facturation conforme et des statistiques distinctes du référencement organique.
+- Ne pas insérer d'identifiant AdSense fictif ni activer la diffusion avant validation juridique et technique.
