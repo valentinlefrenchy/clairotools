@@ -314,3 +314,45 @@ Phase 6 — extension européenne : langues, nouveaux pays, médias locaux, éco
 - Avant activation : choisir la régie, obtenir et vérifier le compte éditeur, mettre en place une CMP certifiée Google adaptée aux territoires ciblés, documenter les finalités et durées, publier les mentions et politiques nécessaires, créer et vérifier `ads.txt`, puis tester les signaux de consentement et les formats sur mobile et desktop.
 - Les campagnes ArtEuropa Promote nécessitent un module annonceur, des règles de validation, un prestataire de paiement, une facturation conforme et des statistiques distinctes du référencement organique.
 - Ne pas insérer d'identifiant AdSense fictif ni activer la diffusion avant validation juridique et technique.
+
+
+## 15. Audit de reprise et positionnement — 29 décembre 2026
+
+### État vérifié de l'infrastructure
+- Projet Supabase `arteuropa` actif et sain, région `eu-west-3` (Paris), PostgreSQL 17.
+- Les tables du schéma public contrôlées ont RLS activé ; l'audit Supabase sécurité du 29 décembre 2026 ne retourne aucune alerte.
+- Les politiques RLS de `research_articles` et `research_runs` ont été optimisées : appel stable de `auth.uid()`, séparation des droits SELECT/INSERT/UPDATE/DELETE et suppression du chevauchement de politiques SELECT.
+- L'audit performance ne signale plus les anciennes alertes d'initialisation RLS ni les politiques permissives multiples. Il reste 46 index signalés « inutilisés » ; ne pas les supprimer avant d'avoir observé une période de trafic réel.
+- Fonction Edge `openagenda-import` active, JWT obligatoire. Elle nécessite toujours la clé publique OpenAgenda dans les secrets Supabase avant utilisation.
+- La veille de presse culturelle compte 2 454 articles détectés, non encore éditorialisés ni publiés automatiquement.
+- Catalogue : 69 organisations publiées, 1 artiste publié, 1 exposition publiée, 0 événement publié et 0 agenda OpenAgenda enregistré. Les volumes doivent être augmentés avant de présenter ArtEuropa comme un agenda européen complet.
+- Le site statique comporte une recherche connectée au catalogue Supabase et aux sources documentaires Wikipédia/veille de presse. Le moteur ne doit pas présenter les résultats externes comme des fiches ArtEuropa vérifiées.
+- Sitemap XML créé dans `arteuropa/sitemap.xml`. La page d'administration reçoit une directive `noindex,nofollow`. Le sous-répertoire ArtEuropa ne peut pas imposer son propre fichier robots.txt aux moteurs : la politique robots globale relève de la racine du domaine GitHub Pages et ne doit pas être modifiée sans audit du site ClairOutils parent.
+
+### Repérage concurrentiel (consulté le 29 décembre 2026)
+- **Museums.EU** : répertoire européen historique axé musées, galeries, informations visiteurs, événements et collections ; l'éditeur annonce environ 15 000 institutions dans sa présentation. https://museums.eu/about/index
+- **IXART** : plateforme art contemporain avec carte, expositions, espaces, artistes et communauté ; sa page de présentation annonce plusieurs milliers d'espaces dans 79 pays et près d'un millier de profils d'artistes. https://ixart.net/en/about/
+- **Artsupp** : offre aux institutions des profils et outils de diffusion d'expositions, événements, expériences et contenus ; la page partenaires annonce plus d'un millier de lieux/organisations. https://artsupp.com/en/partners
+- **Euromuse.net** : portail de recherche d'expositions et de musées européens, alimenté par les institutions participantes. https://www.euromuse.net/en/home.html
+- **FestivalFinder.eu** : découverte de festivals dans de nombreux pays européens, avec un périmètre plus large que les seuls arts visuels. https://www.festivalfinder.eu/
+
+### Positionnement à privilégier
+ArtEuropa ne doit pas chercher à gagner immédiatement par le volume brut de musées ou d'expositions. Les concurrents ont déjà des catalogues importants. La différenciation défendable est un répertoire transversal et traçable, qui relie :
+1. arts visuels et contemporains, art urbain, photographie, design et métiers d'art ;
+2. lieux, galeries, écoles, associations, collectifs et médias locaux ;
+3. expositions, appels à projets, résidences, festivals et agendas territoriaux ;
+4. magazines municipaux, départementaux et régionaux, sans recopier les articles protégés ;
+5. ArtEuropa Connect, forum public sans messagerie privée, avec pseudonymes possibles ;
+6. fiches dont la source, la licence, la date de vérification et le niveau de confiance sont visibles.
+
+### Priorités opérationnelles
+1. Finaliser l'identité légale, les mentions légales, CGU et politique de confidentialité avant collecte de comptes ou activation publicitaire.
+2. Configurer la clé OpenAgenda, tester la découverte d'agendas sur un territoire pilote, puis étendre pays par pays.
+3. Développer une file de validation pour les 2 454 articles de veille et un système de détection/dédoublonnage des artistes.
+4. Alimenter en priorité un territoire pilote complet (lieux, artistes, écoles, médias, événements) avant d'ouvrir la couverture européenne à grande échelle.
+5. Construire les pages de résultats, fiches individuelles indexables, filtres géographiques, calendrier et carte ; la page d'accueil actuelle est une vitrine et un moteur de recherche minimal, pas encore l'application complète.
+6. Reprendre le test de performance après usage réel avant de retirer ou conserver les index signalés inutilisés.
+7. N'activer ni AdSense ni campagnes payantes avant CMP, consentement, mentions et validation de l'éditeur.
+
+### Conditions de lancement
+Le site est publiable comme prototype/vitrine, mais il n'est pas prêt pour un lancement commercial complet : le catalogue d'événements est vide, la CMP n'est pas installée, AdSense n'est pas intégré, les mentions légales complètes restent à renseigner, l'administration n'a pas encore de compte admin confirmé et le connecteur OpenAgenda attend sa clé API.
