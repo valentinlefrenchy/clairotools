@@ -409,3 +409,47 @@ Une page publique de répertoire a été créée : arteuropa/medias.html. Elle e
 - Les sources trouvées dans une recherche ponctuelle ne constituent pas une liste exhaustive de tous les médias locaux européens. L'annuaire doit rester vivant et documenter les sources inactives ou fermées.
 - La présence dans un article ne prouve ni la représentation d'un artiste par une galerie, ni une affiliation associative, ni un partenariat. Ces relations exigent une preuve explicite.
 - La couverture européenne complète est un objectif progressif ; ne pas afficher une ville ou une discipline comme couverte si aucun flux de données fiable n'y est disponible.
+
+
+## Dossier prioritaire Toulouse : Monsieur Pop Factory (29 décembre 2026)
+
+### Fiche du lieu
+- Nom : Monsieur Pop Factory ; type : atelier-galerie indépendant.
+- Adresse publiée : 1 place Arnaud-Bernard, 31000 Toulouse.
+- Ouverture annoncée le 5 octobre 2026 ; vernissage le 8 octobre à 18 h.
+- Fondateur / porteur cité par La Dépêche : Patrick Vieira.
+- Concept : espace de création, de rencontre et d'exposition pluridisciplinaire, avec un mur d'exposition ; dessin, peinture, graffiti, photographie, broderie sur photographie et sculpture.
+- Équipements mentionnés : toiles, bombes aérosol, postes à souder.
+- Durée annoncée des expositions : environ trois semaines ; possibilité de réceptions professionnelles hors programmation.
+- À vérifier directement : horaires d'ouverture, téléphone, email, site officiel, compte Instagram du lieu, modalités de candidature, accessibilité et calendrier postérieur à décembre 2026.
+
+### Artistes et niveau de preuve
+- Participation inaugurale documentée (8–31 octobre 2026) : Pierre Mortel, Zwalé, Jeunes_Ignar.
+- Programmation de novembre annoncée dans l'article du 5 octobre, mais tenue effective à confirmer : Prank, Rony Grafiks, Nikko.K.K.O.
+- Présentation en décembre annoncée directement par l'artiste : Nikita Andester (publication personnelle sur Substack). Date et intitulé à compléter.
+- Une « Nocturne » à Monsieur Pop Factory le 10 décembre 2026 à 18 h est listée par Clutch ; artistes participants non précisés.
+
+### Sources et liens de recherche
+- La Dépêche, 5 octobre 2026 : https://www.ladepeche.fr/2026/10/05/plus-quune-galerie-jai-voulu-proposer-un-atelier-un-nouvel-espace-dart-ouvre-a-toulouse-pierre-mortel-y-exposera-en-premier-13579922.php
+- Clutch City Guide : https://clutchmag.fr/city-guide/monsieur-pop-factory
+- Portrait de Zwalé, Culture 31 : https://blog.culture31.com/2026/09/10/zwale-quand-je-peins-je-perds-la-notion-du-temps/
+- Publication de Nikita Andester : https://nikitaandester.substack.com/p/2026-7-making-pickles-for-the-end
+- Pierre Mortel : https://pierremortel.com/ ; Instagram https://instagram.com/pierremortel
+- Jeunes_Ignar : https://www.instagram.com/jeunes_ignar/
+- Rony Pictures : https://www.ronypictures.fr/ ; Instagram https://www.instagram.com/Rony.pictures/
+
+Une page publique de dossier a été créée : arteuropa/lieux/monsieur-pop-factory.html, mise en avant sur l'accueil et ajoutée au sitemap.
+
+### Suite du travail prioritaire
+1. Identifier le compte Instagram officiel de Monsieur Pop Factory et parcourir toutes les publications publiques depuis l'ouverture : posts, carrousels, reels, légendes, mentions et tags d'artistes. Ne pas contourner les protections de la plateforme ; utiliser les pages publiques accessibles ou les liens que le lieu fournit.
+2. Établir un registre de toutes les expositions : date du vernissage, période, titre, artistes, disciplines, source, lien du post et preuve de réalisation.
+3. Créer une fiche par artiste et rapprocher les homonymes à l'aide de sites officiels, portfolios, réseaux publics et articles fiables.
+4. Ajouter les relations artiste–lieu et artiste–exposition avec source_url et niveau de preuve. Les annonces restent « suggested » jusqu'à confirmation.
+5. Enrichir la fiche du lieu : horaires, contact public, réseaux officiels, conditions de visite, accès, accessibilité, candidature, location et événements.
+6. Ajouter au parcours visiteur un accès direct depuis Toulouse, une frise chronologique, une liste d'artistes, les expositions archivées et des suggestions d'autres lieux liés.
+
+### Règles éditoriales
+- Ne pas recopier des légendes Instagram ou des biographies sans droit ; conserver métadonnées, citations courtes, attribution et lien original.
+- Ne pas réutiliser les photos d'œuvres sans autorisation ou licence ; privilégier des liens sortants ou des images fournies par les artistes avec autorisation.
+- Distinguer « exposé », « annoncé », « mentionné » et « lien suggéré ».
+- Ne pas affirmer que tous les artistes sont toulousains : le lieu est toulousain, ce qui ne prouve pas le lieu de résidence de chaque artiste.
