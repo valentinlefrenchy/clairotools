@@ -27,11 +27,11 @@
 <script>
 const DEMO_PRICES={Carte:5,A4:25,A3:39};
 const works=[
-{id:'monuments',title:'Le monde en couleurs',category:'voyage',desc:'Monuments & horizons — collage urbain',image:'assets/oeuvres/monuments-monde.webp'},
-{id:'catalogue',title:'Cartes & territoires',category:'voyage',desc:'Une collection de villes et de régions',image:'assets/oeuvres/catalogue-posters.webp'},
-{id:'einstein',title:'Icônes en liberté',category:'pop',desc:'Pop culture, portrait & collage',image:'assets/oeuvres/collage-einstein.webp'},
-{id:'logos',title:'Le mur des influences',category:'pop',desc:'Culture visuelle et détournements',image:'assets/oeuvres/collage-logos.webp'},
-{id:'gourmand',title:'Un petit creux ?',category:'humour',desc:'Humour urbain et gourmandise',image:'assets/oeuvres/festin-urbain.webp'}
+{id:'monuments',title:'Le monde en couleurs',category:'voyage',desc:'Monuments & horizons — collage urbain',image:'assets/oeuvres/monuments-monde.svg'},
+{id:'catalogue',title:'Cartes & territoires',category:'voyage',desc:'Une collection de villes et de régions',image:'assets/oeuvres/catalogue-posters.svg'},
+{id:'einstein',title:'Icônes en liberté',category:'pop',desc:'Pop culture, portrait & collage',image:'assets/oeuvres/collage-einstein.svg'},
+{id:'logos',title:'Le mur des influences',category:'pop',desc:'Culture visuelle et détournements',image:'assets/oeuvres/collage-logos.svg'},
+{id:'gourmand',title:'Un petit creux ?',category:'humour',desc:'Humour urbain et gourmandise',image:'assets/oeuvres/festin-urbain.svg'}
 ];
 let cart=JSON.parse(localStorage.getItem('zedh-cart')||'[]');
 const euro=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
