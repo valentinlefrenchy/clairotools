@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /clairotools/arteuropa/admin/
-Sitemap: https://valentinlefrenchy.github.io/clairotools/arteuropa/sitemap.xml
