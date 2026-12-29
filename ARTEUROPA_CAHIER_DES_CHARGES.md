@@ -356,3 +356,56 @@ ArtEuropa ne doit pas chercher à gagner immédiatement par le volume brut de mu
 
 ### Conditions de lancement
 Le site est publiable comme prototype/vitrine, mais il n'est pas prêt pour un lancement commercial complet : le catalogue d'événements est vide, la CMP n'est pas installée, AdSense n'est pas intégré, les mentions légales complètes restent à renseigner, l'administration n'a pas encore de compte admin confirmé et le connecteur OpenAgenda attend sa clé API.
+
+
+## Audit éditorial et répertoire médias (29 décembre 2026)
+
+### Constat sur le produit actuel
+- La page d'accueil est une vitrine et une recherche basique, pas encore un portail éditorial complet : elle interroge événements, expositions, artistes et organisations, puis ajoute Wikipédia et la table de veille presse.
+- L'interface n'offre pas encore de pages de détail indexables pour chaque artiste, galerie, association, exposition ou article ; les relations entre ces objets ne sont pas toutes exposées dans le parcours public.
+- Les résultats d'articles sont encore principalement recherchés par titre ; il faut ajouter recherche plein texte contrôlée, filtres par discipline, pays, ville, période, langue, média et type de source.
+- Les contenus de presse collectés ne doivent pas être considérés comme des faits validés ni des fiches artistes automatiquement établies. La fréquence d'apparition d'un nom est un signal de veille, pas une mesure de qualité ou de notoriété.
+- Les fiches doivent distinguer les liens confirmés (source primaire ou validation) des liens suggérés par rapprochement automatique.
+
+### Répertoire médias vérifié pour la veille initiale
+Les éditeurs ci-dessous ont été repérés sur leurs propres pages de présentation ou leurs pages éditoriales. Leur présence dans le répertoire n'implique aucun partenariat ni droit de republication.
+
+| Domaine | Sources à suivre |
+|---|---|
+| Art contemporain | 02 / Zérodeux (https://www.zerodeux.fr/), Beaux Arts (https://www.beauxarts.com/), Art Absolument (https://www.artabsolument.com/), ArtReview (https://artreview.com/), Frieze (https://www.frieze.com/), e-flux (https://www.e-flux.com/), Spike (https://www.spikeartmagazine.com/), KUNSTFORUM (https://www.kunstforum.de/), Art Monthly (https://www.artmonthly.co.uk/), Flash Art (https://flash---art.com/), EXIT Media (https://exitmedia.net/), The Art Newspaper (https://www.theartnewspaper.com/) |
+| Photographie | Fisheye (https://fisheyemagazine.fr/), L'Œil de la Photographie (https://loeildelaphotographie.com/), European Photography (https://www.equivalence.com/), Photography in Europe (https://www.photographyineurope.com/), Italian Street Photography / CITIES (https://www.italianstreetphotography.com/), EXIT Media (https://exitmedia.net/) |
+| Street art | Graffiti Art Magazine (https://www.graffitiartmagazine.com/), Fédération de l'Art Urbain (https://www.federationdelarturbain.fr/), Street Art Cities (https://streetartcities.com/), Widewalls (https://www.widewalls.ch/) |
+| Céramique & métiers d'art | Ceramics Now (https://www.ceramicsnow.org/), Ceramic Review (https://www.ceramicreview.com/), European Crafts Alliance (https://europeancraftsalliance.org/), Ateliers d'Art de France (https://ateliersdart.com/) |
+| Territoires français | L'Art-vues / Occitanie (https://www.lartvues.com/), Le Jour & La Nuit / Marseille-Provence (https://lejouretlanuit.com/), La belle revue / Clermont-Ferrand et Centre-France (https://labellerevue.org/), Marseille Revue Culturelle (https://www.marseille.fr/index.php/decouvrir-marseille/la-revue-marseille/presentation), réseaux Vivre (https://vivremarseille.fr/a-propos/) |
+| Associations & opportunités | Fraap (https://fraap.org/), CIPAC (https://cipac.net/), Res Artis (https://resartis.org/), Culture Action Europe (https://cultureactioneurope.org/), Air de Midi (https://www.airdemidi.org/), d.c.a (https://dca-art.com/) |
+
+Une page publique de répertoire a été créée : arteuropa/medias.html. Elle est liée depuis la navigation du site et le sitemap. Les informations sont des points d'entrée éditoriaux ; chaque source doit être revalidée périodiquement avant toute collecte automatisée.
+
+### Modèle de relations à compléter
+1. Artiste ↔ exposition : table de jonction `exhibition_artists`, avec rôle (artiste, collectif, commissaire), ordre d'affichage et source de la relation.
+2. Artiste ↔ organisation : table de jonction à créer pour représenter galerie représentante, collectif, association, école, atelier, résidence ou employeur, avec type de relation, dates et niveau de preuve.
+3. Organisation ↔ organisation : table de jonction pour réseau, membre, antenne, partenaire déclaré ou fédération ; ne jamais déduire un partenariat d'une simple mention.
+4. Article ↔ artiste / lieu / événement : table `article_entities` à créer avec type d'entité, identifiant, extrait de contexte, score de rapprochement, état de validation et provenance.
+5. Source ↔ territoire / discipline / langue : table de couverture des sources à créer pour savoir quels médias suivent quelle ville, région, pays et discipline.
+6. Chaque relation doit conserver `source_id`, URL de preuve, date de collecte, méthode (manuelle/automatique), confiance et statut de validation.
+
+### Plan de recherche et d'enrichissement
+- Phase 1 : consolider un répertoire éditorial par pays et par grandes villes, en commençant par Paris, Lyon, Marseille, Toulouse, Bordeaux, Lille, Nantes, Strasbourg, Montpellier, puis Londres, Berlin, Madrid, Barcelone, Milan, Rome, Amsterdam, Bruxelles, Vienne, Prague, Lisbonne, Varsovie, Copenhague et Stockholm.
+- Phase 2 : recenser les magazines municipaux, départementaux, régionaux, les agendas de villes et les newsletters de lieux culturels ; privilégier flux RSS, API ouvertes, calendriers officiels et soumissions directes.
+- Phase 3 : enrichir les disciplines avec photographie documentaire et de rue, céramique, poterie, arts du feu, graffiti, muralisme, art urbain, illustration, sculpture, peinture, design, arts numériques, artisanat d'art et pratiques hybrides.
+- Phase 4 : extraire des entités à partir des titres et extraits d'articles, normaliser les noms, détecter homonymes et collectifs, proposer des liens à valider par un humain.
+- Phase 5 : créer une page de veille par ville et discipline, un agenda filtrable, des profils d'artistes et des pages de lieux avec leurs expositions passées et à venir.
+
+### Critères d'acceptation avant achat du domaine
+- 20 à 30 grandes villes européennes couvertes par au moins un média local fiable, un agenda institutionnel et des lieux référencés.
+- Répertoire médias enrichi et vérifié, avec langue, territoire, discipline, URL officielle, RSS/API si disponible, licence/conditions et dernière date de vérification.
+- Relations artiste–exposition–galerie–association documentées et traçables.
+- Pages détaillées indexables, filtres utilisables sur mobile, recherche avec résultats pertinents et liens internes cohérents.
+- Import automatisé testé sur un territoire pilote, sans publication automatique des contenus non vérifiés.
+- Mentions légales, CGU, politique de confidentialité et CMP terminées avant publicité.
+
+### Limites et précautions
+- Une liste de magazines ne signifie pas que leurs articles sont librement réutilisables. Conserver métadonnées et liens, respecter robots/conditions d'accès, licences, droits d'auteur et droits voisins.
+- Les sources trouvées dans une recherche ponctuelle ne constituent pas une liste exhaustive de tous les médias locaux européens. L'annuaire doit rester vivant et documenter les sources inactives ou fermées.
+- La présence dans un article ne prouve ni la représentation d'un artiste par une galerie, ni une affiliation associative, ni un partenariat. Ces relations exigent une preuve explicite.
+- La couverture européenne complète est un objectif progressif ; ne pas afficher une ville ou une discipline comme couverte si aucun flux de données fiable n'y est disponible.
