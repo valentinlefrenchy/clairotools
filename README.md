@@ -2,6 +2,8 @@
 
 Outils pratiques, calculateurs gratuits et guides accessibles.
 
-Site : https://valentinlefrenchy.github.io/clairotools/
+## Périmètre
+Ce dépôt contient uniquement le site ClairOutils. ArtEuropa, ZEDH et Champi de Demain sont gérés séparément.
 
-Le site est publié automatiquement par GitHub Actions à chaque mise à jour de la branche `main`.
+## Publication
+Site statique responsive. Vérifier la configuration GitHub Pages et les URL publiques avant toute bascule de publication.
