@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-30",
+  "policy": "Fichiers sources à intégrer tels quels. Ne pas retoucher, recadrer, recoloriser, recomposer ou générer de variante. Ne pas publier avant validation du titre, du droit de diffusion et du fichier source.",
+  "status": "inventaire_de_preparation_non_publie",
+  "works": [
+    {
+      "id": "statue-pensive-ciel-rouge",
+      "source_filename": "Statue pensive sous un ciel rouge graffiti.png",
+      "source": "bibliotheque_personnelle",
+      "asset_path": null,
+      "status": "a_integrer"
+    },
+    {
+      "id": "collage-statue-liberte-logos",
+      "source_filename": "Collage graffiti de logos et Statue de la Liberté.png",
+      "source": "bibliotheque_personnelle",
+      "asset_path": null,
+      "status": "a_integrer"
+    },
+    {
+      "id": "arc-triomphe-lettres-gothiques",
+      "source_filename": "Arc de Triomphe en lettres gothiques.png",
+      "source": "bibliotheque_personnelle",
+      "asset_path": null,
+      "status": "a_integrer"
+    },
+    {
+      "id": "dix-blagues-illustrees",
+      "source_filename": "Collage de dix blagues illustrées françaises.png",
+      "source": "bibliotheque_personnelle",
+      "asset_path": null,
+      "status": "a_integrer"
+    },
+    {
+      "id": "rat-rebelle",
+      "source_filename": "Fresque graffiti du rat rebelle.png",
+      "source": "bibliotheque_personnelle",
+      "asset_path": null,
+      "status": "a_integrer"
+    },
+    {
+      "id": "cerises-disco-miroirs",
+      "source_filename": "Cherries disco-miroirs en graffiti.png",
+      "source": "bibliotheque_personnelle",
+      "asset_path": null,
+      "status": "a_integrer"
+    },
+    {
+      "id": "affiche-cerises-disco",
+      "source_filename": "Affiche pop-art disco-billes cerises.png",
+      "source": "bibliotheque_personnelle",
+      "asset_path": null,
+      "status": "a_integrer"
+    },
+    {
+      "id": "danse-la-vie",
+      "source_filename": "Image jointe dans la conversation — affiche Danse la Vie",
+      "source": "piece_jointe_conversation",
+      "asset_path": null,
+      "status": "a_integrer"
+    },
+    {
+      "id": "couple-cuisine",
+      "source_filename": "Image jointe dans la conversation — illustration du couple en cuisine",
+      "source": "piece_jointe_conversation",
+      "asset_path": null,
+      "status": "a_integrer"
+    }
+  ]
+}
