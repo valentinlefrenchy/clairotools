@@ -1,24 +1,25 @@
-# Boutique ZEDH
+# Galerie ZEDH
 
-Boutique artistique intégrée au dépôt ClairOutils sous `/zedh/`.
+Galerie artistique intégrée au dépôt ClairOutils sous `/zedh/`.
 
-## État
-- Vitrine responsive, galerie, présentation de l'artiste et inspirations.
-- Panier côté navigateur (localStorage), choix Carte/A4/A3 et quantités.
-- Catalogue initial de cinq créations existantes référencées dans `index.html`.
-- Emplacements d'images prévus dans `assets/oeuvres/` : déposer les visuels optimisés WebP avec les noms du catalogue.
-- Prix de démonstration uniquement : Carte 5 €, A4 25 €, A3 39 € ; à valider avant toute vente.
-- Paiement, frais de port, emails de commande et gestion des stocks non activés. Ne pas annoncer la boutique comme prête à encaisser des paiements.
+## Règle éditoriale impérative
+- Présenter uniquement les fichiers originaux fournis ou validés par l’artiste.
+- Ne pas générer, retoucher, recadrer, recoloriser, recomposer ou remplacer une œuvre.
+- Conserver la signature et la composition originales.
+- Ne jamais présenter un visuel de démonstration comme une œuvre ZEDH.
 
-## Visuels provisoires actuellement affichés
-Les cinq SVG présents sont des couvertures temporaires stylisées, pas les œuvres originales. Remplacer ces fichiers par les créations ZEDH optimisées en conservant les mêmes noms (ou adapter les chemins dans index.html).
+## État au 30 décembre 2026
+- Page d’accueil responsive et navigation simplifiée.
+- Catalogue marchand et panier de démonstration retirés : ils utilisaient des visuels SVG provisoires et des prix non validés.
+- Aucune commande ni aucun paiement ne sont proposés.
+- La galerie indique clairement qu’elle est en préparation jusqu’à l’intégration des originaux.
 
-## Visuels originaux à intégrer
-- monuments-monde.svg
-- catalogue-posters.svg
-- collage-einstein.svg
-- collage-logos.svg
-- festin-urbain.svg
+## À faire avant ouverture de la boutique
+1. Intégrer les fichiers originaux validés, sans transformation.
+2. Valider pour chaque œuvre son titre, sa catégorie et les formats réellement disponibles.
+3. Définir les prix, les frais et zones de livraison.
+4. Connecter un prestataire de paiement et un parcours de commande sécurisé.
+5. Vérifier les mentions légales, la confidentialité, les obligations de vente à distance et les tests mobiles.
 
-## Prochaine étape
-Valider les prix, les frais et zones de livraison, le mode de paiement (prestataire à connecter), les éditions/quantités, puis intégrer les fichiers image optimisés et tester la commande de bout en bout.
+## Visuels
+Les anciens SVG de démonstration ne sont plus référencés par la page. Ils ne doivent pas être réutilisés comme œuvres originales.
