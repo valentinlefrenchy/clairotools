@@ -23,3 +23,5 @@ Galerie artistique intégrée au dépôt ClairOutils sous `/zedh/`.
 
 ## Visuels
 Les anciens SVG de démonstration ne sont plus référencés par la page. Ils ne doivent pas être réutilisés comme œuvres originales.
+
+Un inventaire de préparation est disponible dans `catalogue-originaux-a-integrer.json`. Il répertorie des fichiers sources retrouvés, sans les intégrer ni les publier. Les entrées restent à valider et leurs chemins d’assets sont volontairement vides tant que les fichiers binaires n’ont pas été copiés tels quels dans le dépôt.
