@@ -1,7 +1,7 @@
 {
-  "version": 3,
-  "updated_at": "2026-12-30",
-  "status": "selection_validee_par_utilisateur_fichiers_originaux_non_transferés",
+  "version": 4,
+  "updated_at": "2026-12-31",
+  "status": "fichiers_webp_presents_correspondance_a_valider",
   "selection_count": 37,
   "contact_sheet_numbers": [
     2,
@@ -44,8 +44,10 @@
   ],
   "policy": "Originaux conservés tels quels. Aucun recadrage, retouche, recolorisation, recomposition ou génération de variante. Ne pas publier de prix ni de commande avant validation séparée.",
   "publication": {
-    "status": "bloquee_transfert_des_fichiers",
-    "assets_uploaded": 0,
-    "note": "Les noms de fichiers et chemins d’assets ne sont volontairement pas renseignés : la correspondance exacte entre les numéros de la planche et les fichiers sources doit être vérifiée avant tout transfert. Ne pas utiliser d’anciens noms de fichiers préfixés comme correspondance fiable."
+    "status": "bloquee_correspondance_et_validation_artistique",
+    "webp_files_present": 33,
+    "svg_demo_files_present": 5,
+    "selection_to_file_mapping_validated": false,
+    "note": "33 fichiers WebP sont présents dans zedh/assets/oeuvres et 5 SVG de démonstration sont présents dans le même répertoire. La correspondance entre les 37 numéros de la planche-contact et les fichiers WebP n'est pas établie. La présence d'un fichier ne vaut pas validation artistique. Ne pas publier avant contrôle visuel et validation des métadonnées."
   }
 }
