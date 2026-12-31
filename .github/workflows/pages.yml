@@ -40,7 +40,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import re, subprocess, tempfile
-          pattern = re.compile(r'<script(?![^>]*\\bsrc=)[^>]*>(.*?)</script\\s*>', re.I | re.S)
+          pattern = re.compile(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script\s*>', re.I | re.S)
           checked = 0
           with tempfile.TemporaryDirectory() as tmp:
               for page in Path('arteuropa').rglob('*.html'):
