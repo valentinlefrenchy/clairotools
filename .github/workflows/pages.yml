@@ -35,6 +35,30 @@ jobs:
           test -f sitemap.xml
       - name: Vérifier la syntaxe JavaScript
         run: node --check assets/app.js
+      - name: Vérifier les scripts JavaScript intégrés à ArtEuropa
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, subprocess, tempfile
+          pattern = re.compile(r'<script(?![^>]*\\bsrc=)[^>]*>(.*?)</script\\s*>', re.I | re.S)
+          checked = 0
+          with tempfile.TemporaryDirectory() as tmp:
+              for page in Path('arteuropa').rglob('*.html'):
+                  html = page.read_text(encoding='utf-8')
+                  for number, match in enumerate(pattern.finditer(html), 1):
+                      script = match.group(1).strip()
+                      if not script:
+                          continue
+                      target = Path(tmp) / f'{page.stem}-{number}.js'
+                      target.write_text(script, encoding='utf-8')
+                      result = subprocess.run(['node', '--check', str(target)], capture_output=True, text=True)
+                      if result.returncode:
+                          print(f'Erreur JavaScript dans {page}, bloc {number}:')
+                          print(result.stderr)
+                          raise SystemExit(result.returncode)
+                      checked += 1
+          print(f'{checked} bloc(s) JavaScript intégré(s) ArtEuropa vérifié(s).')
+          PY
       - name: Vérifier les liens internes locaux
         run: |
           python - <<'PY'
