@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-# Sitemap à ajouter après confirmation de l'URL publique Cloudflare Pages.
+Disallow: /
