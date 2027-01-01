@@ -59,3 +59,34 @@ Elle décrit notamment :
 La réponse 201 indique que le lecteur a accepté la demande de checkout, pas que le paiement est réussi. La commande ne doit être marquée payée qu'après réception et validation du résultat `successful`. La documentation indique également que le lecteur doit être en ligne et que le démarrage du paiement doit intervenir dans la fenêtre prévue par SumUp.
 
 **Décision pour ZEDH :** ne pas utiliser cette Cloud API pour le paiement en ligne du site. Elle sera pertinente uniquement si une vente en personne avec un terminal SumUp est ajoutée ultérieurement. Pour la boutique web, poursuivre avec les endpoints de Checkouts en ligne de la documentation `api.zip` (création, traitement et consultation du checkout).
+
+
+## Spécification vérifiée — Hosted Checkout en ligne (01/01/2027)
+
+Documentation officielle consultée :
+- Création : https://developer.sumup.com/api/checkouts/create/
+- Parcours Hosted Checkout : https://developer.sumup.com/online-payments/checkouts/hosted-checkout/
+- Ressource Checkout : https://developer.sumup.com/api/schemas/Checkout/
+
+La voie retenue pour une première version est Hosted Checkout : le serveur appelle `POST https://api.sumup.com/v0.1/checkouts` avec `Authorization: Bearer <SUMUP_API_KEY>` et un corps JSON contenant au minimum :
+- `checkout_reference` : référence unique générée côté serveur (64 caractères maximum) ;
+- `amount` : montant en euros, recalculé côté serveur ;
+- `currency: "EUR"` ;
+- `merchant_code` : identifiant marchand ;
+- `hosted_checkout: { "enabled": true }` ;
+- `redirect_url` : URL HTTPS de retour du site.
+
+La réponse fournit notamment `id`, `status` et `hosted_checkout_url`. Le site redirige le client vers cette URL. Une création de checkout ne débite pas le client : le paiement doit ensuite être vérifié auprès de SumUp (checkout/transaction), et jamais sur la seule base du retour navigateur. Une session Hosted Checkout est annoncée valable 30 minutes.
+
+## État des prérequis Cloudflare
+
+- `SUMUP_API_KEY` : présence du secret confirmée dans l'environnement Production de `zedh-galerie`, valeur non consultée.
+- `SUMUP_MERCHANT_CODE` : non confirmé/configuré à ce stade.
+- `SUMUP_ENV` : non confirmé/configuré. Les tests doivent utiliser un compte et une clé sandbox, jamais la clé de production.
+- `PUBLIC_SITE_URL` : à confirmer avant d'autoriser les URL de retour.
+
+**Blocage actuel :** la présence d'une clé API ne permet pas à elle seule de lancer un test sûr. Il faut confirmer que la clé est une clé sandbox et configurer le merchant code sandbox. Tant que ces éléments ne sont pas confirmés, le endpoint reste fermé et aucun checkout n'est créé.
+
+## Règles panier non encore figées
+
+Les tarifs unitaires et lots sont connus, mais le calcul de paniers mixtes (lots multiples, reliquats et unités supplémentaires) n'est pas encore spécifié. Aucun total côté client ne doit être accepté comme source de vérité. Les frais et zones d'expédition ne sont pas définis ; aucun paiement réel ne peut donc être ouvert.
