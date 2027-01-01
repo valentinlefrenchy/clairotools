@@ -44,3 +44,18 @@ Aucune valeur réelle n'est enregistrée dans ce dépôt.
 
 ## Garde-fou actuel
 `functions/api/checkout.js` renvoie volontairement `503 PAYMENTS_NOT_CONFIGURED` aux demandes de paiement. Il ne crée aucun checkout et ne contacte pas SumUp. La route GET permet uniquement de constater que le service est désactivé.
+
+## Distinction importante — Cloud API des terminaux
+La documentation `cloud-api.zip` concerne les paiements en personne sur un lecteur SumUp appairé (par exemple Solo), et non le checkout d'une boutique web.
+
+Elle décrit notamment :
+- l'appairage du lecteur et la récupération de son identifiant ;
+- la création d'un paiement sur lecteur via `POST /v0.1/merchants/{merchant_code}/readers/{reader_id}/checkout` ;
+- un montant `total_amount` avec devise et valeur ;
+- un `return_url` HTTPS pour recevoir l'événement `solo.transaction.updated` ;
+- l'utilisation de `client_transaction_id` pour rapprocher le résultat du paiement ;
+- la terminaison d'un paiement en cours et la lecture de l'état du lecteur.
+
+La réponse 201 indique que le lecteur a accepté la demande de checkout, pas que le paiement est réussi. La commande ne doit être marquée payée qu'après réception et validation du résultat `successful`. La documentation indique également que le lecteur doit être en ligne et que le démarrage du paiement doit intervenir dans la fenêtre prévue par SumUp.
+
+**Décision pour ZEDH :** ne pas utiliser cette Cloud API pour le paiement en ligne du site. Elle sera pertinente uniquement si une vente en personne avec un terminal SumUp est ajoutée ultérieurement. Pour la boutique web, poursuivre avec les endpoints de Checkouts en ligne de la documentation `api.zip` (création, traitement et consultation du checkout).
