@@ -90,3 +90,24 @@ La réponse fournit notamment `id`, `status` et `hosted_checkout_url`. Le site r
 ## Règles panier non encore figées
 
 Les tarifs unitaires et lots sont connus, mais le calcul de paniers mixtes (lots multiples, reliquats et unités supplémentaires) n'est pas encore spécifié. Aucun total côté client ne doit être accepté comme source de vérité. Les frais et zones d'expédition ne sont pas définis ; aucun paiement réel ne peut donc être ouvert.
+
+
+## Première implémentation sandbox (branche de préparation)
+
+Le endpoint `functions/api/checkout.js` crée désormais un Hosted Checkout avec le seul secret `SUMUP_SANDBOX_API_KEY`. Il ne lit jamais `SUMUP_API_KEY` et le mode GET annonce `sandbox-only` / `production_payments: false`.
+
+Le code marchand sandbox affiché dans le tableau de bord Zedh est `MPDC3V28`. Il est utilisé comme identifiant du marchand sandbox dans cette version. Le panier transmis au serveur est limité aux formats A6, A4 et A3 ; les quantités et prix sont recalculés côté serveur à partir des prix et lots validés. Les frais de livraison sont exclus, donc cette route sert uniquement à des essais techniques sans commande réelle.
+
+Le serveur renvoie l'URL Hosted Checkout uniquement si SumUp répond correctement et si l'URL renvoyée utilise HTTPS sur `checkout.sumup.com`. Les erreurs brutes de SumUp et les secrets ne sont pas transmis au navigateur.
+
+**Limites avant essai réel du sandbox :**
+- Le endpoint est commité sur la branche de préparation ; il faut encore vérifier le déploiement Cloudflare de cette branche.
+- Il n'y a pas encore d'interface panier connectée à cette API.
+- Il n'y a pas encore de stockage de commande ni de vérification serveur du paiement final ; aucun article ne doit être expédié et aucune commande ne doit être marquée payée.
+- Les deux secrets sont actuellement présents dans l'environnement Cloudflare Production. Le code n'utilise que `SUMUP_SANDBOX_API_KEY`, mais il faudra idéalement déplacer la clé sandbox dans un environnement de préproduction dédié si celui-ci est configuré, et garder la clé live séparée.
+- Ne pas utiliser `SUMUP_API_KEY` pour ce test. Ne pas activer les paiements live.
+
+Références officielles :
+- https://developer.sumup.com/online-payments/checkouts/hosted-checkout/
+- https://developer.sumup.com/api/checkouts/create/
+- https://developer.sumup.com/online-payments/testing/
