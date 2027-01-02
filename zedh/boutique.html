@@ -38,5 +38,40 @@ document.getElementById('year').textContent=new Date().getFullYear();
  Object.values(fields).forEach(input=>input.addEventListener('input',refresh));
  button.addEventListener('click',async()=>{refresh();const selected=items();if(!selected.length){status.textContent='Ajoute au moins un article.';return;}if(Object.values(fields).some(x=>!x.reportValidity()))return;button.disabled=true;button.textContent='Création du paiement test…';status.textContent='Contact avec SumUp sandbox…';try{const response=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:selected})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok||!data.hosted_checkout_url)throw new Error(data.message||'Le paiement test n’a pas pu être créé.');status.textContent='Paiement fictif créé. Redirection vers SumUp sandbox…';window.location.assign(data.hosted_checkout_url);}catch(error){status.textContent=error.message||'Erreur lors de la création du paiement test.';button.disabled=false;button.textContent='Réessayer le paiement fictif';}});
  refresh();
+ // Retour SumUp : le jeton public est transmis par l'URL de retour.
+ // Le navigateur demande le statut au serveur, qui le vérifie directement chez SumUp.
+ const params=new URLSearchParams(location.search);
+ const orderToken=params.get('commande');
+ if(orderToken && /^[a-f0-9]{64}$/.test(orderToken)){
+   status.textContent='Paiement reçu par SumUp : vérification sécurisée en cours…';
+   button.hidden=true;
+   (async()=>{
+     for(let attempt=0;attempt<5;attempt++){
+       try{
+         const response=await fetch('/api/order-status?token='+encodeURIComponent(orderToken),{cache:'no-store'});
+         const data=await response.json();
+         if(response.ok && data.ok && data.order){
+           const o=data.order;
+           if(o.status==='paid'){
+             status.textContent='Paiement confirmé. Commande '+o.number+' · '+o.amount+' € — confirmation enregistrée.';
+             document.getElementById('cart-title').textContent='Merci pour votre commande';
+             return;
+           }
+           if(['failed','expired','cancelled','review'].includes(o.status)){
+             status.textContent=o.status==='review'?'Paiement en vérification manuelle. Ne repasse pas commande.':'Paiement non confirmé ('+o.status+'). Aucun envoi ne sera déclenché.';
+             return;
+           }
+           status.textContent='Paiement en attente de confirmation SumUp…';
+         }else{
+           status.textContent=data.message||'Vérification du paiement en cours…';
+         }
+       }catch(_){status.textContent='Connexion temporairement indisponible. Réessaie dans un instant.';}
+       await new Promise(resolve=>setTimeout(resolve,2500));
+     }
+     status.textContent='La confirmation prend plus de temps que prévu. La commande reste en vérification ; ne repasse pas commande.';
+   })();
+ }else if(params.get('paiement')==='retour-test'){
+   status.textContent='Retour de paiement de démonstration. Aucun statut de commande ne peut être confirmé sans jeton de commande.';
+ }
 })();
 </script></body></html>
