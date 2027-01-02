@@ -8,6 +8,12 @@
 <div id="login" class="panel"><h2>Connexion administrateur</h2><p class="muted">Utilisez le compte ArtEuropa dont le profil possède le rôle administrateur.</p><form id="login-form" class="form"><div><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required></div><div><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required></div><div class="actions" style="grid-column:1/-1"><button class="btn" type="submit">Se connecter</button></div></form></div>
 <div id="app" class="hidden"><div class="panel"><div class="toolbar"><div><h2>Découverte OpenAgenda</h2><div class="muted small">Recherche des agendas culturels européens potentiels.</div></div><button id="discover" class="btn green">Lancer la découverte</button></div><div class="actions"><button id="refresh" class="btn alt">Actualiser la liste</button><button id="logout" class="btn alt">Déconnexion</button></div></div>
 <div class="panel"><div class="toolbar"><div><h2>Sources à examiner</h2><div id="count" class="muted small">Chargement…</div></div><select id="filter" aria-label="Filtrer les sources" style="padding:10px;border:1px solid var(--line);border-radius:9px"><option value="discovered">À examiner</option><option value="approved">Approuvées</option><option value="rejected">Rejetées</option><option value="all">Toutes</option></select></div><div class="actions"><button id="approve" class="btn green">Approuver la sélection</button><button id="reject" class="btn red">Rejeter la sélection</button><button id="import" class="btn">Importer les agendas approuvés</button></div><div id="items" class="list"></div></div>
+<div class="panel" id="research-moderation">
+<div class="toolbar"><div><h2>Veille culturelle européenne</h2><div id="research-count" class="muted small">Articles découverts à vérifier avant toute publication.</div></div><button id="research-refresh" class="btn alt" type="button">Actualiser</button></div>
+<div class="form" style="margin-top:14px"><div><label for="research-search">Titre ou média</label><input id="research-search" type="search" placeholder="Street art, galerie, média…"></div><div><label for="research-country">Pays (code)</label><input id="research-country" type="text" maxlength="2" placeholder="FR, DE, ES…"></div><div><label for="research-language">Langue</label><input id="research-language" type="text" maxlength="5" placeholder="fr, en, de…"></div><div><label for="research-status">État éditorial</label><select id="research-status"><option value="discovered">À examiner</option><option value="approved">Approuvés</option><option value="rejected">Rejetés</option><option value="all">Tous</option></select></div></div>
+<div class="actions"><button id="research-load" class="btn alt" type="button">Appliquer les filtres</button><button id="research-approve" class="btn green" type="button">Approuver la sélection</button><button id="research-reject" class="btn red" type="button">Rejeter la sélection</button></div>
+<div id="research-items" class="list"></div><div class="actions"><button id="research-prev" class="btn alt" type="button">Précédent</button><button id="research-next" class="btn alt" type="button">Suivant</button></div>
+<p class="muted small">Les articles proviennent de flux de veille. Seuls le titre, le média, l'extrait court et le lien sont affichés. L'approbation est manuelle et ne transforme pas le texte source en contenu ArtEuropa. Vérifiez la pertinence, la provenance, la date et les droits avant toute réutilisation.</p></div>
 <div class="panel" id="event-moderation"><div class="toolbar"><div><h2>Modération individuelle des événements</h2><div id="event-count" class="muted small">Catalogue OpenAgenda en attente</div></div><button id="events-refresh" class="btn alt" type="button">Actualiser</button></div>
 <div class="form" style="margin-top:14px"><div><label for="event-search">Titre ou description</label><input id="event-search" type="search" placeholder="Exposition, artiste, musée…"></div><div><label for="event-city">Ville</label><input id="event-city" type="search" placeholder="Toulouse, Paris…"></div><div><label for="event-type">Type</label><select id="event-type"><option value="">Tous</option><option value="exhibition">Expositions (catégorie importée)</option><option value="cultural">Événements culturels</option></select></div><div><label for="event-quality">Qualité des informations</label><select id="event-quality"><option value="">Toutes</option><option value="complete">Provenance complète</option></select></div></div>
 <div class="actions"><button id="events-load" class="btn alt" type="button">Appliquer les filtres</button><button id="events-publish" class="btn green" type="button">Publier la sélection</button><button id="events-reject" class="btn red" type="button">Rejeter la sélection</button></div>
@@ -24,11 +30,58 @@ let session=null,all=[];
 function say(t,error=false){message.textContent=t;message.classList.toggle('error',error)}
 function headers(){return {apikey:KEY,Authorization:'Bearer '+(session?.access_token||KEY),'Content-Type':'application/json'}}
 async function api(path,opts={}){const r=await fetch(BASE+path,{...opts,headers:{...headers(),...(opts.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.msg||data.message||data.error_description||data.error||('HTTP '+r.status));return data}
-async function checkAdmin(){const u=await api('/auth/v1/user');if(!u.id)throw new Error('Session invalide.');const p=await api('/rest/v1/profiles?id=eq.'+encodeURIComponent(u.id)+'&select=role');if(!p.length||p[0].role!=='admin')throw new Error('Ce compte ne possède pas le rôle admin ArtEuropa.');session.user=u;login.classList.add('hidden');app.classList.remove('hidden');say('Connecté en tant qu’administrateur.');await load();await loadEvents(true)}
+async function checkAdmin(){const u=await api('/auth/v1/user');if(!u.id)throw new Error('Session invalide.');const p=await api('/rest/v1/profiles?id=eq.'+encodeURIComponent(u.id)+'&select=role');if(!p.length||p[0].role!=='admin')throw new Error('Ce compte ne possède pas le rôle admin ArtEuropa.');session.user=u;login.classList.add('hidden');app.classList.remove('hidden');say('Connecté en tant qu’administrateur.');await load();await loadResearch(true);await loadEvents(true)}
 async function signIn(e){e.preventDefault();const b=e.submitter;b.disabled=true;say('Connexion…');try{const d=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value,password:$('password').value})});session=d;await checkAdmin()}catch(e){session=null;say(e.message,true)}finally{b.disabled=false}}
 async function load(){say('Chargement des sources…');try{all=await api('/rest/v1/source_agendas?select=id,external_uid,title,slug,description,official,status,last_synced_at,discovered_at&provider=eq.openagenda&order=discovered_at.desc&limit=500');render()}catch(e){say('Impossible de charger les sources : '+e.message,true)}}
 function render(){const f=$('filter').value,rows=all.filter(x=>f==='all'||x.status===f);$('count').textContent=rows.length+' source(s) affichée(s) · '+all.length+' au total';items.replaceChildren();if(!rows.length){items.textContent='Aucune source dans cette catégorie pour le moment.';return}for(const x of rows){const row=document.createElement('label');row.className='item';const cb=document.createElement('input');cb.type='checkbox';cb.value=x.external_uid;cb.setAttribute('aria-label','Sélectionner '+x.title);const body=document.createElement('div');body.style.minWidth='0';const h=document.createElement('h3');h.textContent=x.title;const tag=document.createElement('span');tag.className='tag '+x.status;tag.textContent=x.status==='discovered'?'À examiner':x.status==='approved'?'Approuvée':'Rejetée';h.append(tag);const meta=document.createElement('div');meta.className='meta';meta.textContent='UID '+x.external_uid+(x.official===true?' · Agenda officiel':'')+(x.slug?' · '+x.slug:'');const desc=document.createElement('div');desc.className='meta';desc.textContent=x.description||'Pas de description fournie.';body.append(h,meta,desc);if(x.slug){const a=document.createElement('a');a.href='https://openagenda.com/'+encodeURIComponent(x.slug);a.target='_blank';a.rel='noopener noreferrer';a.className='meta';a.textContent='Ouvrir l’agenda ↗';body.append(a)}row.append(cb,body);items.append(row)}}
 
+let researchOffset=0,researchTotal=0,researchRows=[];
+const researchItems=$('research-items');
+function researchSelected(){return [...researchItems.querySelectorAll('input:checked')].map(x=>x.value)}
+async function loadResearch(reset=true){
+ if(reset)researchOffset=0;
+ const b=$('research-load');b.disabled=true;$('research-count').textContent='Chargement des articles…';
+ try{
+  const p=new URLSearchParams({select:'id,title,excerpt,canonical_url,source_name,source_domain,published_at,discovered_at,language,source_country,topics,provider,status,feed_market',order:'discovered_at.desc',limit:'50',offset:String(researchOffset)});
+  const status=$('research-status').value,search=$('research-search').value.trim(),country=$('research-country').value.trim().toUpperCase(),language=$('research-language').value.trim().toLowerCase();
+  if(status!=='all')p.set('status','eq.'+status);
+  if(search)p.set('title','ilike.*'+search.replace(/[,*()]/g,' ')+'*');
+  if(country)p.set('source_country','eq.'+country);
+  if(language)p.set('language','eq.'+language);
+  const rows=await api('/rest/v1/research_articles?'+p.toString());
+  researchRows=Array.isArray(rows)?rows:[];renderResearch();
+  $('research-count').textContent='Articles affichés : '+researchRows.length+' · page '+(Math.floor(researchOffset/50)+1)+' · statut : '+status;
+  $('research-prev').disabled=researchOffset===0;$('research-next').disabled=researchRows.length<50;
+ }catch(e){say('Chargement de la veille impossible : '+e.message,true)}finally{b.disabled=false}
+}
+function renderResearch(){
+ researchItems.replaceChildren();
+ if(!researchRows.length){researchItems.textContent='Aucun article ne correspond à ces filtres.';return}
+ for(const a of researchRows){
+  const row=document.createElement('label');row.className='item';
+  const cb=document.createElement('input');cb.type='checkbox';cb.value=a.id;cb.setAttribute('aria-label','Sélectionner '+a.title);
+  const body=document.createElement('div');body.style.minWidth='0';
+  const h=document.createElement('h3');h.textContent=a.title||'Titre indisponible';
+  const tag=document.createElement('span');tag.className='tag '+a.status;tag.textContent=a.status==='approved'?'Approuvé':a.status==='rejected'?'Rejeté':'À examiner';h.append(tag);
+  const when=a.published_at?new Date(a.published_at).toLocaleDateString('fr-FR'):'Date de publication inconnue';
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=[a.source_name||a.source_domain||'Source inconnue',a.source_country,a.language,when,a.feed_market].filter(Boolean).join(' · ');
+  const excerpt=document.createElement('p');excerpt.className='small';excerpt.textContent=(a.excerpt||'Aucun extrait disponible.').slice(0,420);
+  body.append(h,meta,excerpt);
+  if(typeof a.canonical_url==='string'&&/^https:\/\//i.test(a.canonical_url)){const link=document.createElement('a');link.href=a.canonical_url;link.target='_blank';link.rel='noopener noreferrer';link.className='meta';link.textContent='Lire la source originale ↗';body.append(link)}
+  row.append(cb,body);researchItems.append(row);
+ }
+}
+async function moderateResearch(status){
+ const ids=researchSelected();if(!ids.length){say('Sélectionnez au moins un article.',true);return}
+ if(!confirm((status==='approved'?'Approuver ':'Rejeter ')+ids.length+' article(s) ? Cette décision est enregistrée dans Supabase.'))return;
+ const b=status==='approved'?$('research-approve'):$('research-reject');b.disabled=true;say('Enregistrement de la décision éditoriale…');
+ try{
+  const filter='in.('+ids.join(',')+')';
+  const result=await api('/rest/v1/research_articles?id='+encodeURIComponent(filter)+'&status=eq.discovered',{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status,updated_at:new Date().toISOString()})});
+  say((status==='approved'?'Articles approuvés : ':'Articles rejetés : ')+(Array.isArray(result)?result.length:0)+'.');
+  await loadResearch(false);
+ }catch(e){say('Décision non enregistrée : '+e.message,true)}finally{b.disabled=false}
+}
 let eventOffset=0,eventTotal=0,eventRows=[];
 const eventItems=$('event-items');
 function eventSelected(){return [...eventItems.querySelectorAll('input:checked')].map(x=>x.value)}
@@ -38,6 +91,7 @@ async function moderateEvents(action){const ids=eventSelected();if(!ids.length){
 function selected(){return [...items.querySelectorAll('input:checked')].map(x=>Number(x.value))}
 async function action(mode,status){const ids=selected();if(mode==='approve'&&!ids.length||mode==='reject'&&!ids.length){say('Sélectionnez au moins un agenda.',true);return}if(mode==='import'&&!confirm('Importer les agendas approuvés ? Les fiches resteront en attente de publication.'))return;const buttons=[...document.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);say('Opération en cours…');try{const body=mode==='discover'?{mode:'discover'}:mode==='import'?{mode:'import'}:{mode:'approve',agendaUids:ids,status};const d=await api('/functions/v1/openagenda-import',{method:'POST',body:JSON.stringify(body)});say(d.message||JSON.stringify(d));await load()}catch(e){say(e.message,true)}finally{buttons.forEach(b=>b.disabled=false)}}
 $('login-form').addEventListener('submit',signIn);$('discover').addEventListener('click',()=>action('discover'));$('refresh').addEventListener('click',load);$('approve').addEventListener('click',()=>action('approve','approved'));$('reject').addEventListener('click',()=>action('reject','rejected'));$('import').addEventListener('click',()=>action('import'));$('filter').addEventListener('change',render);
+$('research-refresh').addEventListener('click',()=>loadResearch(false));$('research-load').addEventListener('click',()=>loadResearch(true));$('research-approve').addEventListener('click',()=>moderateResearch('approved'));$('research-reject').addEventListener('click',()=>moderateResearch('rejected'));$('research-prev').addEventListener('click',()=>{researchOffset=Math.max(0,researchOffset-50);loadResearch(false)});$('research-next').addEventListener('click',()=>{researchOffset+=50;loadResearch(false)});
 $('events-refresh').addEventListener('click',()=>loadEvents(false));$('events-load').addEventListener('click',()=>loadEvents(true));$('events-publish').addEventListener('click',()=>moderateEvents('publish'));$('events-reject').addEventListener('click',()=>moderateEvents('reject'));$('events-prev').addEventListener('click',()=>{eventOffset=Math.max(0,eventOffset-50);loadEvents(false)});$('events-next').addEventListener('click',()=>{eventOffset+=50;loadEvents(false)});
 
 $('logout').addEventListener('click',async()=>{try{await api('/auth/v1/logout',{method:'POST'})}catch{}session=null;app.classList.add('hidden');login.classList.remove('hidden');say('Déconnecté.')});
