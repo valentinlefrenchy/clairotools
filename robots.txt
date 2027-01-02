@@ -3,4 +3,3 @@ Allow: /
 Disallow: /arteuropa/admin/
 
 Sitemap: https://valentinlefrenchy.github.io/clairotools/sitemap.xml
-Sitemap: https://valentinlefrenchy.github.io/clairotools/arteuropa/sitemap.xml
