@@ -207,3 +207,8 @@ Contrôle agrégé de `research_articles` : 2 454 articles, répartis sur 28 mar
 ### Nettoyage des fiches anciennes — 2 janvier 2027
 
 Politique de tri : une fiche de veille de plus d'un an n'est pas conservée par défaut si elle ne présente plus d'utilité éditoriale. Les contenus explicitement marqués `breaking` et âgés de plus d'un an sont classés `rejected` afin de sortir de la file active ; 27 fiches ont été ainsi écartées. Aucune ligne n'a été supprimée physiquement. Les sujets de fond (`street-art`, `rap-hip-hop`, etc.) restent à examiner individuellement : leur ancienneté seule ne suffit pas à les éliminer d'archives artistiques. Les fiches sans thème et les autres articles anciens ne sont pas rejetés automatiquement sans examen de leur intérêt.
+
+
+### Vérification de livraison et périmètre de la prochaine revue — 2 janvier 2027
+
+Le workflow GitHub Actions n°172, déclenché sur le commit de documentation `49c1cac4cf7f08eca39f534e3eeaad39880ac674`, s'est terminé avec succès. La revue des fiches anciennes encore en attente distingue 488 entrées Rap/Hip-hop, 477 Street Art, 107 sans thème et 8 Dancehall/Urban Dance. Les 965 entrées classées Rap/Hip-hop ou Street Art sont conservées provisoirement pour leur potentiel d'archive ; les 107 sans thème et 8 Dancehall sont à examiner par titre avant toute décision. Le contrôle a montré que les anciennes fiches examinées n'ont pas d'extrait et utilisent des URL de redirection Google News : elles ne doivent donc pas être publiées sans vérification de la source originale. Aucun nouvel article n'a été approuvé ni supprimé pendant cette revue.
