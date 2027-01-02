@@ -10,18 +10,22 @@ export async function onRequestPost({request,env}) {
   const eventKey = String(event?.event_id || `${eventType}:${checkoutId}`).slice(0,160);
   const now = new Date().toISOString();
   try {
-    const inserted = await env.ZEDH_ORDERS_DB.prepare(
+    await env.ZEDH_ORDERS_DB.prepare(
       "INSERT OR IGNORE INTO payment_events(event_key,checkout_id,event_type,received_at) VALUES(?,?,?,?)"
     ).bind(eventKey,checkoutId,eventType,now).run();
-    if (inserted.meta?.changes) {
+    const eventRow = await env.ZEDH_ORDERS_DB.prepare(
+      "SELECT processed_at FROM payment_events WHERE event_key=?"
+    ).bind(eventKey).first();
+    // A previous attempt may have stored the event but failed during the SumUp API lookup.
+    // Retry processing until a result is durably recorded.
+    if (!eventRow?.processed_at) {
       const result = await reconcileOrder(env.ZEDH_ORDERS_DB,checkoutId,env);
       await env.ZEDH_ORDERS_DB.prepare(
-        "UPDATE payment_events SET processed_at=?,result=? WHERE event_key=?"
+        "UPDATE payment_events SET processed_at=?,result=? WHERE event_key=? AND processed_at IS NULL"
       ).bind(new Date().toISOString(),result.status || (result.found?"checked":"unmatched"),eventKey).run();
     }
     return new Response(null,{status:204});
   } catch {
-    // 5xx asks SumUp to retry a temporary failure.
     return new Response(null,{status:503});
   }
 }
