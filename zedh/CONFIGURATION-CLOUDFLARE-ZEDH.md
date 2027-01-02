@@ -1,41 +1,46 @@
 # Configuration Cloudflare — commandes ZEDH
 
-Cette implémentation est préparée sur la branche `zedh-commandes-securisees`, non publiée.
+Implémentation préparée sur la branche `zedh-commandes-securisees`.
 
-## Base dédiée
-Créer une base Cloudflare D1 distincte nommée `zedh-orders`, puis lier le binding `ZEDH_ORDERS_DB` au projet Pages `zedh-galerie` en environnement Preview. Ne pas utiliser la base Supabase d'ArtEuropa.
+## Base D1 dédiée
 
-Appliquer `migrations/20270102_zedh_orders_d1.sql` avec Wrangler sur cette base D1 uniquement.
+- Projet Cloudflare Pages : `zedh-galerie`
+- Base : `zedh-orders`
+- ID : `f3fdb4f3-10a4-4634-bf09-a5eb051242dd`
+- Binding attendu dans le code : `ZEDH_ORDERS_DB`
 
-## Secrets / variables Preview
-- `SUMUP_SANDBOX_API_KEY` : clé API du marchand sandbox Zedh.
-- `SUMUP_SANDBOX_MERCHANT_CODE` : `MPDC3V28` (valeur codée en dur dans le vérificateur de cette première version, à externaliser avant production).
-Aucune clé de production ne doit être configurée dans Preview.
+La liaison est déclarée dans `wrangler.toml` sous `[env.preview]` uniquement. Elle n'est pas déclarée au niveau top-level ni sous `env.production`, afin de ne pas configurer ce binding en Production. Le fichier Wrangler doit être pris en compte par le déploiement Pages Preview issu de cette branche pour que le binding existe réellement à l'exécution.
 
-## Routes ajoutées
-- `POST /api/checkout` : création checkout et commande pending.
-- `GET /api/order-status?token=...` : statut public à jeton secret non devinable ; relit le checkout chez SumUp tant que la commande n'est pas payée.
-- `POST /api/sumup-callback` : callback SumUp, déduplication d'événement puis vérification API serveur.
+Ne pas utiliser la base Supabase d'ArtEuropa.
 
-## Important : callback vs webhook signé
-Le callback `return_url` de checkout n'est pas un webhook signé. La vérification cryptographique est requise si l'on configure les Event Destinations SumUp. Cette version utilise le callback de checkout comme signal non fiable et relit toujours le checkout côté serveur. Ne pas connecter une Event Destination signée à cette route sans ajouter la validation de `X-SumUp-Webhook-Signature` avec le SDK SumUp.
+## Migration
 
-## Non encore terminé
-- Le panier client doit conserver le jeton de commande et afficher la page de statut.
-- Le checkout endpoint doit être remplacé par la version D1 de cette branche.
-- Ajouter tests automatisés pour paid/failed/expired, mismatch, retry, webhook doublé.
-- Configurer le binding D1 sur Preview et exécuter les tests.
-- Emails, adresse de livraison, taxes/expédition, imprimeur et fulfilment non implémentés.
-- Aucune mise en production live.
+Appliquer uniquement `migrations/20270102_zedh_orders_d1.sql` à la base D1 ci-dessus, après confirmation du binding Preview. Ne pas appliquer `migrations/20270102_zedh_orders.sql` (ancienne migration Supabase).
 
+## Secrets sandbox
 
-## État réel Cloudflare vérifié le 02/01/2027
-- Base D1 créée : `zedh-orders`
-- Database ID : `f3fdb4f3-10a4-4634-bf09-a5eb051242dd`
-- Le binding `ZEDH_ORDERS_DB` n'a pas pu être ajouté : l'interface Cloudflare Pages Preview > Paramètres > Liaisons ne réagit pas au bouton « Ajouter » pendant l'automatisation.
-- Aucun binding Production n'a été modifié.
-- Aucun secret n'a été modifié.
-- La migration SQL n'a pas été appliquée.
-- La branche `zedh-commandes-securisees` n'est pas la branche de production Cloudflare.
+- `SUMUP_SANDBOX_API_KEY` : secret de la clé API sandbox du marchand ZEDH.
+- Marchand sandbox actuellement attendu dans le code : `MPDC3V28`.
 
-**Blocage pour poursuivre :** ajouter manuellement le binding D1 `ZEDH_ORDERS_DB` pointant vers `zedh-orders` dans l'environnement Preview du projet Pages. Puis exécuter la migration D1. Sans ces deux opérations, les endpoints de commande renvoient volontairement une erreur de configuration et aucun checkout test n'est lancé.
+Aucune clé de production ne doit être utilisée dans Preview. Ne jamais afficher ou copier une clé secrète dans Git.
+
+## Routes
+
+- `POST /api/checkout` : création checkout sandbox et pré-enregistrement D1.
+- `GET /api/order-status?token=...` : statut de commande par jeton secret ; relecture du checkout auprès de SumUp.
+- `POST /api/sumup-callback` : callback de retour, déduplication et vérification API serveur.
+
+Le callback de retour n'est pas une notification signée. Ne pas raccorder une Event Destination signée à cette route sans implémenter la vérification cryptographique de `X-SumUp-Webhook-Signature`.
+
+## Validation restant à faire
+
+1. Déployer la branche en Preview Pages et vérifier dans l'environnement déployé que `env.ZEDH_ORDERS_DB` est réellement présent (la seule présence du fichier Wrangler ne suffit pas).
+2. Appliquer la migration D1 à la base `zedh-orders`.
+3. Vérifier les routes GET et POST, puis exécuter des scénarios sandbox : paiement réussi, échec/expiration, incohérence de montant/devise/marchand/référence, callback rejoué et nouvelle tentative après incident temporaire.
+4. Ne pas activer les paiements live avant revue complète de la sécurité, de l'idempotence concurrente, des frais de livraison et du fulfilment.
+
+## Historique du blocage UI
+
+Le bouton « Ajouter » dans Pages > Preview > Paramètres > Liaisons était inerte malgré plusieurs essais. Aucun binding Production, secret, déploiement ou SQL n'a été modifié lors de ces essais.
+
+La configuration Wrangler Preview-only a depuis été ajoutée à cette branche. Elle doit maintenant être validée sur un déploiement Preview effectif avant d'appliquer la migration ou de lancer des paiements de test.
