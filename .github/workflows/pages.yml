@@ -82,6 +82,51 @@ jobs:
           if failures: print('\\n'.join(failures)); raise SystemExit(1)
           print('Tous les liens internes HTML pointent vers des fichiers existants.')
           PY
+      - name: Vérifier les sitemaps XML et leurs URL locales
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import xml.etree.ElementTree as ET
+
+          host = "valentinlefrenchy.github.io"
+          prefix = "/clairotools/"
+          sitemap_files = [Path("sitemap.xml"), Path("arteuropa/sitemap.xml")]
+          errors = []
+          checked = 0
+
+          for sitemap in sitemap_files:
+              if not sitemap.is_file():
+                  errors.append(f"{sitemap}: fichier absent")
+                  continue
+              try:
+                  root = ET.parse(sitemap).getroot()
+              except ET.ParseError as exc:
+                  errors.append(f"{sitemap}: XML invalide ({exc})")
+                  continue
+
+              urls = [node.text or "" for node in root.findall(".//{*}loc")]
+              if len(urls) != len(set(urls)):
+                  errors.append(f"{sitemap}: URL en double")
+
+              for url in urls:
+                  parsed = urlsplit(url)
+                  if parsed.scheme != "https" or parsed.netloc != host or not parsed.path.startswith(prefix):
+                      errors.append(f"{sitemap}: URL hors domaine ou chemin inattendu: {url}")
+                      continue
+                  relative = unquote(parsed.path[len(prefix):])
+                  if not relative or relative.endswith("/"):
+                      relative += "index.html"
+                  target = Path(relative)
+                  if not target.is_file():
+                      errors.append(f"{sitemap}: cible inexistante: {target}")
+                  checked += 1
+
+          if errors:
+              print("\\n".join(errors))
+              raise SystemExit(1)
+          print(f"{len(sitemap_files)} sitemap(s) XML valides ; {checked} URL contrôlées ; toutes les cibles existent.")
+          PY
       - name: Préparer GitHub Pages
         uses: actions/configure-pages@v5
       - name: Créer l’artefact du site
