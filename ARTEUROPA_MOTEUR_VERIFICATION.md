@@ -174,3 +174,26 @@ Phase 5 : extension pays/langues, contrôles qualité, métriques et audits.
 ## Limites
 
 L'algorithme ne peut pas prouver la vérité absolue. Il estime la fiabilité documentaire des affirmations selon les preuves accessibles, leur indépendance, leur autorité et leur fraîcheur. Les documents municipaux internes ne sont utilisables que s'ils sont effectivement accessibles et autorisés ; aucun accès privé ou non autorisé n'est supposé.
+
+## État d'implémentation vérifié — 2 janvier 2027
+
+### Déjà présent dans le projet
+
+- Table `research_articles` : 2 454 articles collectés par Google News RSS, actuellement tous au statut `discovered`.
+- Les articles conservent une URL canonique unique, le titre, un extrait, le média/domaine, les dates de publication et de collecte, la langue, le pays, les thèmes, le fournisseur et le payload d'origine.
+- RLS sur `research_articles` : lecture publique limitée aux lignes `approved`, lecture et modification des articles par les administrateurs authentifiés.
+- L'administration ArtEuropa dispose désormais d'une file de veille dédiée : filtres par statut, pays, langue et titre, pagination, ouverture de la source originale, approbation ou rejet manuel.
+- Les décisions de cette interface mettent à jour uniquement les articles encore `discovered`. Aucun lot n'est approuvé automatiquement.
+- Les champs de titre et d'extrait sont affichés comme texte, sans interprétation HTML ; seuls les liens HTTPS sont proposés comme liens externes.
+
+### Limites restant à traiter
+
+- La file de veille `research_articles` n'est pas encore reliée à `source_records` et `review_queue`. Ne pas prétendre que le circuit générique de relecture traite ces articles.
+- La collecte RSS actuelle est une découverte d'articles, pas une preuve documentaire. Un article ou un flux ne suffit pas à confirmer une affirmation.
+- Le regroupement des reprises syndiquées, l'extraction d'affirmations atomiques, les preuves par passage, le contrôle des contradictions, le score explicable et les dates de recontrôle restent à implémenter.
+- L'approbation d'un article signifie qu'un éditeur accepte cet élément de veille dans le registre consultable ; elle ne confère aucun droit de reproduire son texte ou ses images.
+- Les 2 454 articles existants restent en attente tant qu'un éditeur n'a pas examiné les éléments sélectionnés.
+
+### Règle de déploiement
+
+L'interface de validation peut être livrée indépendamment du moteur de corroboration. Toute nouvelle source primaire, extraction de preuve ou modification du schéma devra être testée séparément. Ne jamais modifier les statuts en masse pour vider la file.
