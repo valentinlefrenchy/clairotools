@@ -212,3 +212,8 @@ Politique de tri : une fiche de veille de plus d'un an n'est pas conservée par 
 ### Vérification de livraison et périmètre de la prochaine revue — 2 janvier 2027
 
 Le workflow GitHub Actions n°172, déclenché sur le commit de documentation `49c1cac4cf7f08eca39f534e3eeaad39880ac674`, s'est terminé avec succès. La revue des fiches anciennes encore en attente distingue 488 entrées Rap/Hip-hop, 477 Street Art, 107 sans thème et 8 Dancehall/Urban Dance. Les 965 entrées classées Rap/Hip-hop ou Street Art sont conservées provisoirement pour leur potentiel d'archive ; les 107 sans thème et 8 Dancehall sont à examiner par titre avant toute décision. Le contrôle a montré que les anciennes fiches examinées n'ont pas d'extrait et utilisent des URL de redirection Google News : elles ne doivent donc pas être publiées sans vérification de la source originale. Aucun nouvel article n'a été approuvé ni supprimé pendant cette revue.
+
+
+### Rejet ciblé de fiches hors périmètre — 2 janvier 2027
+
+Après lecture d'un échantillon de fiches anciennes sans thème, six entrées manifestement hors périmètre culturel/artistique ont été passées de `discovered` à `rejected` : actualité institutionnelle sans lien avec l'art, programme scolaire généraliste, article sur une activité alimentaire, tendance beauté et actualité people/musique sans contenu culturel exploitable. Le rejet est limité aux six identifiants examinés ; aucune suppression physique n'a été effectuée. Les articles de street art, fresques, expositions, portraits d'artistes et contenus historiques repérés dans le même échantillon sont conservés pour une vérification ultérieure, même lorsqu'ils sont anciens.
