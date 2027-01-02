@@ -2,8 +2,6 @@
  * ZEDH — Hosted Checkout SumUp sandbox avec pré-enregistrement D1.
  * Aucun secret live n'est lu. Le statut paid n'est défini qu'après GET SumUp.
  */
-import { randomUUID } from "cloudflare:workers";
-
 const SUMUP_API = "https://api.sumup.com/v0.1/checkouts";
 const MERCHANT = "MPDC3V28";
 const PRICES = {
@@ -29,7 +27,7 @@ export async function onRequestPost({request,env}) {
     seen.add(format);cents+=priceFor(format,q);descriptions.push({format,quantity:q,label:PRICES[format].label});
   }
   if(cents<1||cents>50000)return json({ok:false,code:"INVALID_TOTAL"},400);
-  const id=randomUUID(),checkoutReference="zedh-"+randomUUID();
+  const id=crypto.randomUUID(),checkoutReference="zedh-"+crypto.randomUUID();
   const token=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,"0")).join("");
   const tokenHash=await sha256(token),now=new Date().toISOString();
   await db.prepare(`INSERT INTO orders(id,public_token_hash,checkout_reference,amount_cents,currency,items_json,status,created_at,updated_at)
