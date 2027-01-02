@@ -42,7 +42,7 @@ async function loadResearch(reset=true){
  if(reset)researchOffset=0;
  const b=$('research-load');b.disabled=true;$('research-count').textContent='Chargement des articles…';
  try{
-  const p=new URLSearchParams({select:'id,title,excerpt,canonical_url,source_name,source_domain,published_at,discovered_at,language,source_country,topics,provider,status,feed_market',order:'discovered_at.desc',limit:'50',offset:String(researchOffset)});
+  const p=new URLSearchParams({select:'id,title,excerpt,canonical_url,source_name,source_domain,published_at,discovered_at,language,source_country,topics,provider,status,feed_market,provider_payload',order:'discovered_at.desc',limit:'50',offset:String(researchOffset)});
   const status=$('research-status').value,search=$('research-search').value.trim(),country=$('research-country').value.trim().toUpperCase(),language=$('research-language').value.trim().toLowerCase();
   if(status!=='all')p.set('status','eq.'+status);
   if(search){const term=search.replace(/[,*()]/g,' ');p.set('or','(title.ilike.*'+term+'*,source_name.ilike.*'+term+'*,source_domain.ilike.*'+term+'*)');}
@@ -67,7 +67,11 @@ function renderResearch(){
   const meta=document.createElement('div');meta.className='meta';meta.textContent=[a.source_name||a.source_domain||'Source inconnue',a.source_country,a.language,when,a.feed_market].filter(Boolean).join(' · ');
   const excerpt=document.createElement('p');excerpt.className='small';excerpt.textContent=(a.excerpt||'Aucun extrait disponible.').slice(0,420);
   body.append(h,meta,excerpt);
-  if(typeof a.canonical_url==='string'&&/^https:\/\//i.test(a.canonical_url)){const link=document.createElement('a');link.href=a.canonical_url;link.target='_blank';link.rel='noopener noreferrer';link.className='meta';link.textContent='Lire la source originale ↗';body.append(link)}
+  if(typeof a.canonical_url==='string'&&/^https:\/\//i.test(a.canonical_url)){const link=document.createElement('a');link.href=a.canonical_url;link.target='_blank';link.rel='noopener noreferrer';link.className='meta';link.textContent='Ouvrir le lien de veille ↗';body.append(link)}
+  const publisherUrl=a.provider_payload&&typeof a.provider_payload.source_url==='string'?a.provider_payload.source_url:'';
+  if(/^https:\/\//i.test(publisherUrl)){const publisher=document.createElement('a');publisher.href=publisherUrl;publisher.target='_blank';publisher.rel='noopener noreferrer';publisher.className='meta';publisher.textContent='Ouvrir le site du média ↗';body.append(publisher)}
+  const lookup=document.createElement('a');lookup.href='https://www.google.com/search?q='+encodeURIComponent((a.title||'')+' '+(a.source_name||a.source_domain||''));lookup.target='_blank';lookup.rel='noopener noreferrer';lookup.className='meta';lookup.textContent='Rechercher cet article chez le média ↗';body.append(lookup);
+  if(typeof a.canonical_url==='string'&&a.canonical_url.includes('news.google.com/rss/articles/')){const warning=document.createElement('div');warning.className='meta';warning.textContent='Contrôle requis : lien Google News redirigé, URL exacte de l’article non extraite. Vérifier le résultat chez l’éditeur avant approbation.';body.append(warning)}
   row.append(cb,body);researchItems.append(row);
  }
 }
