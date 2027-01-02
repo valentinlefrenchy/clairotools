@@ -202,3 +202,8 @@ L'interface de validation peut être livrée indépendamment du moteur de corrob
 ### Qualité géographique de la veille — 2 janvier 2027
 
 Contrôle agrégé de `research_articles` : 2 454 articles, répartis sur 28 marchés (`feed_market`), tous renseignés. Le champ `source_country` est vide sur les 2 454 lignes ; il ne faut donc pas l'utiliser comme filtre opérationnel. Le filtre pays du panneau d'administration s'appuie désormais sur `feed_market` (code de marché du flux), sans prétendre que cela identifie le pays réel de chaque média. 911 articles ont une date de publication antérieure de plus de deux ans : ils sont conservés, car leur ancienneté ne suffit pas à justifier une suppression dans des archives culturelles. Aucun statut éditorial n'a été modifié par cet audit.
+
+
+### Nettoyage des fiches anciennes — 2 janvier 2027
+
+Politique de tri : une fiche de veille de plus d'un an n'est pas conservée par défaut si elle ne présente plus d'utilité éditoriale. Les contenus explicitement marqués `breaking` et âgés de plus d'un an sont classés `rejected` afin de sortir de la file active ; 27 fiches ont été ainsi écartées. Aucune ligne n'a été supprimée physiquement. Les sujets de fond (`street-art`, `rap-hip-hop`, etc.) restent à examiner individuellement : leur ancienneté seule ne suffit pas à les éliminer d'archives artistiques. Les fiches sans thème et les autres articles anciens ne sont pas rejetés automatiquement sans examen de leur intérêt.
