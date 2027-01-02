@@ -46,7 +46,7 @@ async function loadResearch(reset=true){
   const status=$('research-status').value,search=$('research-search').value.trim(),country=$('research-country').value.trim().toUpperCase(),language=$('research-language').value.trim().toLowerCase();
   if(status!=='all')p.set('status','eq.'+status);
   if(search){const term=search.replace(/[,*()]/g,' ');p.set('or','(title.ilike.*'+term+'*,source_name.ilike.*'+term+'*,source_domain.ilike.*'+term+'*)');}
-  if(country)p.set('source_country','eq.'+country);
+  if(country)p.set('feed_market','eq.'+country);
   if(language)p.set('language','eq.'+language);
   const rows=await api('/rest/v1/research_articles?'+p.toString());
   researchRows=Array.isArray(rows)?rows:[];renderResearch();
