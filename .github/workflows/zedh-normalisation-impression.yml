@@ -1,0 +1,35 @@
+name: Normalisation impression ZEDH
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  normaliser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer la branche
+        uses: actions/checkout@v4
+        with:
+          ref: zedh-commandes-securisees
+      - name: Installer Python et Pillow
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer Pillow
+        run: python -m pip install --upgrade Pillow
+      - name: Générer les formats A6, A4 et A3
+        run: python zedh/scripts/normaliser_impression.py
+      - name: Enregistrer les fichiers générés
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add zedh/assets/impression
+          if git diff --cached --quiet; then
+            echo "Aucun changement à enregistrer."
+          else
+            git commit -m "Génère les fichiers d'impression ZEDH A6 A4 A3"
+            git push origin HEAD:zedh-commandes-securisees
+          fi
