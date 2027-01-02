@@ -27,3 +27,15 @@ Le callback `return_url` de checkout n'est pas un webhook signé. La vérificati
 - Configurer le binding D1 sur Preview et exécuter les tests.
 - Emails, adresse de livraison, taxes/expédition, imprimeur et fulfilment non implémentés.
 - Aucune mise en production live.
+
+
+## État réel Cloudflare vérifié le 02/01/2027
+- Base D1 créée : `zedh-orders`
+- Database ID : `f3fdb4f3-10a4-4634-bf09-a5eb051242dd`
+- Le binding `ZEDH_ORDERS_DB` n'a pas pu être ajouté : l'interface Cloudflare Pages Preview > Paramètres > Liaisons ne réagit pas au bouton « Ajouter » pendant l'automatisation.
+- Aucun binding Production n'a été modifié.
+- Aucun secret n'a été modifié.
+- La migration SQL n'a pas été appliquée.
+- La branche `zedh-commandes-securisees` n'est pas la branche de production Cloudflare.
+
+**Blocage pour poursuivre :** ajouter manuellement le binding D1 `ZEDH_ORDERS_DB` pointant vers `zedh-orders` dans l'environnement Preview du projet Pages. Puis exécuter la migration D1. Sans ces deux opérations, les endpoints de commande renvoient volontairement une erreur de configuration et aucun checkout test n'est lancé.
