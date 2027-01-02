@@ -197,3 +197,8 @@ L'algorithme ne peut pas prouver la vérité absolue. Il estime la fiabilité do
 ### Règle de déploiement
 
 L'interface de validation peut être livrée indépendamment du moteur de corroboration. Toute nouvelle source primaire, extraction de preuve ou modification du schéma devra être testée séparément. Ne jamais modifier les statuts en masse pour vider la file.
+
+
+### Qualité géographique de la veille — 2 janvier 2027
+
+Contrôle agrégé de `research_articles` : 2 454 articles, répartis sur 28 marchés (`feed_market`), tous renseignés. Le champ `source_country` est vide sur les 2 454 lignes ; il ne faut donc pas l'utiliser comme filtre opérationnel. Le filtre pays du panneau d'administration s'appuie désormais sur `feed_market` (code de marché du flux), sans prétendre que cela identifie le pays réel de chaque média. 911 articles ont une date de publication antérieure de plus de deux ans : ils sont conservés, car leur ancienneté ne suffit pas à justifier une suppression dans des archives culturelles. Aucun statut éditorial n'a été modifié par cet audit.
