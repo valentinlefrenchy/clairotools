@@ -1,6 +1,13 @@
 # Cloudflare Pages configuration for ZEDH.
-# Connect this repository, select branch zedh-prepublication-cloudflare,
-# set the project root/build output directory to "zedh", and deploy static files.
+# Connected Pages project: zedh-galerie.
+# Keep the production environment free of the ZEDH order database binding.
 name = "zedh-galerie"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-31"
+
+# Preview-only binding. Do not move this block to the top level or env.production.
+[env.preview]
+[[env.preview.d1_databases]]
+binding = "ZEDH_ORDERS_DB"
+database_name = "zedh-orders"
+database_id = "f3fdb4f3-10a4-4634-bf09-a5eb051242dd"
